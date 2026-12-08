@@ -133,3 +133,29 @@ def test_recursive_list_expansion_preserves_depth_first_reading_order():
     assert doc.nodes[3].parent_id == doc.nodes[1].node_id
     assert doc.nodes[4].parent_id == doc.nodes[0].node_id
     assert [n.order for n in doc.nodes] == list(range(5))
+
+def test_source_fragment_is_preserved_in_canonical_anchor():
+    direct = from_records(
+        [{
+            "type": "paragraph",
+            "text": "Visible text",
+            "page": 1,
+            "source_fragment": "Visible text — source excerpt",
+        }],
+        source_name="test.pdf", source_sha256=SHA, page_count=1, parser="test", version="1.0",
+    )
+    nested = from_records(
+        [{
+            "type": "paragraph",
+            "text": "Nested provenance",
+            "provenance": {
+                "page": 1,
+                "source_fragment": "Nested source excerpt",
+            },
+        }],
+        source_name="test.pdf", source_sha256=SHA, page_count=1, parser="test", version="1.0",
+    )
+
+    assert direct.nodes[0].anchor.source_fragment == "Visible text — source excerpt"
+    assert nested.nodes[0].anchor.source_fragment == "Nested source excerpt"
+    assert direct.nodes[0].observations[0].anchor.source_fragment == "Visible text — source excerpt"
