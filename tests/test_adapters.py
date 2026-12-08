@@ -159,3 +159,29 @@ def test_source_fragment_is_preserved_in_canonical_anchor():
     assert direct.nodes[0].anchor.source_fragment == "Visible text — source excerpt"
     assert nested.nodes[0].anchor.source_fragment == "Nested source excerpt"
     assert direct.nodes[0].observations[0].anchor.source_fragment == "Visible text — source excerpt"
+
+def test_parent_ordinal_resolves_against_original_records_after_expansion():
+    doc = from_records(
+        [
+            {"type": "table", "page": 1, "rows": [{"text": "row", "cells": [{"text": "cell"}]}]},
+            {"type": "heading", "text": "Section", "page": 1},
+            {"type": "paragraph", "text": "Child", "page": 1, "parent_ordinal": 1},
+        ],
+        source_name="test.pdf", source_sha256=SHA, page_count=1, parser="test", version="1.0",
+    )
+
+    section = next(node for node in doc.nodes if node.text == "Section")
+    child = next(node for node in doc.nodes if node.text == "Child")
+    assert child.parent_id == section.node_id
+
+
+def test_invalid_parent_ordinal_fails_closed():
+    try:
+        from_records(
+            [{"type": "paragraph", "text": "Orphan", "page": 1, "parent_ordinal": 99}],
+            source_name="test.pdf", source_sha256=SHA, page_count=1, parser="test", version="1.0",
+        )
+    except ValueError as exc:
+        assert "does not identify an original parser record" in str(exc)
+    else:
+        raise AssertionError("invalid parent_ordinal was silently ignored")
