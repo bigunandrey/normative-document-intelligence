@@ -74,11 +74,19 @@ def _anchor(item: Mapping[str, Any]) -> SourceAnchor:
                 break
     char_start = item.get("char_start")
     char_end = item.get("char_end")
-    if char_start is None or char_end is None:
+    source_fragment = item.get("source_fragment")
+    if char_start is None or char_end is None or source_fragment is None:
         for provenance in _provenance(item):
             char_start = provenance.get("char_start", char_start)
             char_end = provenance.get("char_end", char_end)
-    return SourceAnchor(page=_page(item), bbox=bbox, char_start=char_start, char_end=char_end)
+            source_fragment = provenance.get("source_fragment", source_fragment)
+    return SourceAnchor(
+        page=_page(item),
+        bbox=bbox,
+        char_start=char_start,
+        char_end=char_end,
+        source_fragment=_text(source_fragment) if source_fragment is not None else None,
+    )
 
 
 def _node_type(value: Any) -> NodeType:
@@ -168,8 +176,11 @@ def from_records(
     document = new_document(source_name, source_sha256, page_count, parser, version)
     expanded: list[Mapping[str, Any]] = []
     parent_refs: dict[int, int] = {}
-    for item in records:
+    explicit_parent_refs: dict[int, int] = {}
+    record_start_indices: dict[int, int] = {}
+    for record_index, item in enumerate(records):
         start = len(expanded)
+        record_start_indices[record_index] = start
         for child in _expand_structural_record(item):
             child_data = dict(child)
             local_parent = child_data.pop(_LOCAL_PARENT, None)
@@ -179,9 +190,17 @@ def from_records(
                 parent_refs[ordinal] = start + int(local_parent)
             elif child_data.get("parent_ordinal") is not None:
                 try:
-                    parent_refs[ordinal] = int(child_data["parent_ordinal"])
-                except (TypeError, ValueError):
-                    pass
+                    explicit_parent_refs[ordinal] = int(child_data["parent_ordinal"])
+                except (TypeError, ValueError) as exc:
+                    raise ValueError(f"Invalid parent_ordinal for expanded record {ordinal}") from exc
+
+    for ordinal, parent_record_index in explicit_parent_refs.items():
+        if parent_record_index not in record_start_indices:
+            raise ValueError(
+                f"parent_ordinal {parent_record_index} for expanded record {ordinal} "
+                f"does not identify an original parser record"
+            )
+        parent_refs[ordinal] = record_start_indices[parent_record_index]
 
     for ordinal, item in enumerate(expanded):
         add_observation(
