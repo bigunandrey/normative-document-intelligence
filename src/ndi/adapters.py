@@ -176,8 +176,11 @@ def from_records(
     document = new_document(source_name, source_sha256, page_count, parser, version)
     expanded: list[Mapping[str, Any]] = []
     parent_refs: dict[int, int] = {}
-    for item in records:
+    explicit_parent_refs: dict[int, int] = {}
+    record_start_indices: dict[int, int] = {}
+    for record_index, item in enumerate(records):
         start = len(expanded)
+        record_start_indices[record_index] = start
         for child in _expand_structural_record(item):
             child_data = dict(child)
             local_parent = child_data.pop(_LOCAL_PARENT, None)
@@ -187,9 +190,17 @@ def from_records(
                 parent_refs[ordinal] = start + int(local_parent)
             elif child_data.get("parent_ordinal") is not None:
                 try:
-                    parent_refs[ordinal] = int(child_data["parent_ordinal"])
-                except (TypeError, ValueError):
-                    pass
+                    explicit_parent_refs[ordinal] = int(child_data["parent_ordinal"])
+                except (TypeError, ValueError) as exc:
+                    raise ValueError(f"Invalid parent_ordinal for expanded record {ordinal}") from exc
+
+    for ordinal, parent_record_index in explicit_parent_refs.items():
+        if parent_record_index not in record_start_indices:
+            raise ValueError(
+                f"parent_ordinal {parent_record_index} for expanded record {ordinal} "
+                f"does not identify an original parser record"
+            )
+        parent_refs[ordinal] = record_start_indices[parent_record_index]
 
     for ordinal, item in enumerate(expanded):
         add_observation(
