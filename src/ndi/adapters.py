@@ -74,11 +74,19 @@ def _anchor(item: Mapping[str, Any]) -> SourceAnchor:
                 break
     char_start = item.get("char_start")
     char_end = item.get("char_end")
-    if char_start is None or char_end is None:
+    source_fragment = item.get("source_fragment")
+    if char_start is None or char_end is None or source_fragment is None:
         for provenance in _provenance(item):
             char_start = provenance.get("char_start", char_start)
             char_end = provenance.get("char_end", char_end)
-    return SourceAnchor(page=_page(item), bbox=bbox, char_start=char_start, char_end=char_end)
+            source_fragment = provenance.get("source_fragment", source_fragment)
+    return SourceAnchor(
+        page=_page(item),
+        bbox=bbox,
+        char_start=char_start,
+        char_end=char_end,
+        source_fragment=_text(source_fragment) if source_fragment is not None else None,
+    )
 
 
 def _node_type(value: Any) -> NodeType:
