@@ -7,6 +7,8 @@
 NDI owns generic PDF/document intake, parser adapters, canonical structure, reconciliation, semantic decomposition, graphical evidence, verification, revision archive and generic Digital Copy workflow/UI. It does not own fire-protection-specific engineering calculations or the authoritative SPZ normative register.
 
 ## Completed at generic contract level
+
+- Phase 2 closure audit and provenance/hierarchy regression corrections: `docs/PHASE-2-CLOSURE-2026-12-08.md`.
 - Phases 0–5: CI/baseline, identity/source registry, parser observation/canonical structure, external-source comparison, reconciliation, Digital Copy persistence.
 - Phase 6: semantic Digital Copy contract implemented; product integration remains open.
 - Phases 7–8: graphical evidence, revision lock, independent verification and operational archive contracts.
