@@ -42,17 +42,17 @@
       "source_form": "Scanned PDF (34 pages; no native text layer)",
       "revision": "2016 base text; limited IPS 2-2017 excerpt recorded separately",
       "blockers": [
-        "OCR output is parser evidence only; all 80 formulas, 8 tables, symbols and Figure A.1 still require page/region-level visual verification.",
         "MarkItDown is not installed in the execution environment; independent parser agreement is not established.",
         "Official publication provenance/public registry URL is not independently confirmed.",
-        "Independent second-person verification is pending."
+        "Independent second-person verification is pending.",
+        "NDI OCR-to-canonical reconciliation and structured evidence-link validation remain pending; normative visual verification of all 80 formulas, 8 tables and Figure A.1 is already recorded in the controlled normative package."
       ],
       "discrepancies": [
         "pypdf found no native text layer; document is scanned and OCR-dependent.",
         "MarkItDown extraction was not run because the package is not installed.",
-        "Formula (A.9): φ is printed but not separately defined in the checked source; remains unresolved.",
+        "Formula (A.9): phi is printed in the source; the OCR engine misrecognized the symbol. Normative visual verification is complete; the source's lack of a separate definition for phi remains a source-level note.",
         "Formulas (A.1)/(A.2): mixed geometric case is not explicitly covered by the source; no rule is inferred.",
-        "OCR spot-check on PDF page 32 (printed page 29) misrecognized φ in formula (A.9) and did not reliably transcribe formula symbols or Figure A.1."
+        "OCR spot-checks on PDF pages 14, 19 and 32 show transcription errors; these are OCR/parser discrepancies and do not mean the completed normative visual verification must be repeated."
       ],
       "metadata": {
         "source_storage_provider": "Dropbox (controlled private storage)",
@@ -93,7 +93,8 @@
         "phase11_full_suite_ci_result": "225 passed; 1 skipped",
         "phase11_runner_ci_run": "48320363243",
         "phase11_runner_ci_result": "3 passed",
-        "phase11_ci_verified_head": "23b040725713b3320416cfda457ffcfa4bc27261"
+        "phase11_ci_verified_head": "23b040725713b3320416cfda457ffcfa4bc27261",
+        "normative_visual_verification": "COMPLETED; 80 formulas (1)-(68), (A.1)-(A.12) received two visual passes; Tables 1-7 and A.1 received second visual pass; Figure A.1 visually verified. Evidence: bigunandrey/fire-protection-normative-data/standards/DSTU_B_V.1.1-36_2016/VISUAL-AUDIT-RECORD.md and SOURCE-MANIFEST.yaml."
       },
       "workflow_result": "REVIEW_REQUIRED"
     }
