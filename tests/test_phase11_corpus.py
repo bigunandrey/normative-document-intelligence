@@ -41,5 +41,7 @@ def test_spz017_is_registered_as_source_identified_not_executed_or_accepted():
     assert len(spz.discrepancies) == 2
     assert spz.metadata["downstream_package_revision"] == "1.0.2"
     assert spz.metadata["downstream_package_status"] == "REVIEW_REQUIRED"
-    assert spz.metadata["phase11_execution"] == "NOT_EXECUTED"
+    assert spz.metadata["phase11_execution"] == "NOT_EXECUTED_SOURCE_BINARY_REQUIRED"
+    assert spz.metadata["phase11_runner_status"] == "IMPLEMENTED_AND_CI_VERIFIED"
+    assert spz.metadata["phase11_runner_path"] == "src/ndi/phase11_runner.py"
     assert spz.metadata["handoff_status"] == "NOT_CREATED"
