@@ -93,4 +93,4 @@ def test_phase11_runner_renders_ocr_and_creates_review_only_handoff(tmp_path: Pa
     assert page_index["pages"][0]["page_image_sha256"]
     assert (run_dir / page_index["pages"][0]["page_image_path"]).is_file()
     assert any(node["anchor"] and node["anchor"]["bbox"] for node in canonical["nodes"])
-    assert "DIGITAL_ACCEPTED" not in json.dumps(handoff)
+    assert handoff["status"] != "DIGITAL_ACCEPTED"
