@@ -38,17 +38,21 @@
       "edition": "2016 base edition; limited IPS 2-2017 correction excerpt recorded separately",
       "authoritative_source": "User-supplied controlled source PDF in private Dropbox; official publication registry URL not independently confirmed",
       "source_sha256": "f5afa3f95a1b8c1b9a83a5017cbed66fa7a139735cbc3c2306398fa2a407a221",
-      "state": "SOURCE_IDENTIFIED",
+      "state": "EXECUTED",
       "source_form": "Scanned PDF (34 pages; no native text layer)",
       "revision": "2016 base text; limited IPS 2-2017 excerpt recorded separately",
       "blockers": [
-        "Official publication provenance and public registry URL have not been independently confirmed.",
-        "Source PDF bytes are not yet present in the NDI execution workspace; real Phase 11 processing has not been run.",
-        "Region-level page crops/bounding boxes are not exported; current source evidence mapping is page-level."
+        "OCR output is parser evidence only; all 80 formulas, 8 tables, symbols and Figure A.1 still require page/region-level visual verification.",
+        "MarkItDown is not installed in the execution environment; independent parser agreement is not established.",
+        "Official publication provenance/public registry URL is not independently confirmed.",
+        "Independent second-person verification is pending."
       ],
       "discrepancies": [
+        "pypdf found no native text layer; document is scanned and OCR-dependent.",
+        "MarkItDown extraction was not run because the package is not installed.",
         "Formula (A.9): φ is printed but not separately defined in the checked source; remains unresolved.",
-        "Formulas (A.1)/(A.2): mixed geometric case is not explicitly covered by the source; no rule is inferred."
+        "Formulas (A.1)/(A.2): mixed geometric case is not explicitly covered by the source; no rule is inferred.",
+        "OCR spot-check on PDF page 32 (printed page 29) misrecognized φ in formula (A.9) and did not reliably transcribe formula symbols or Figure A.1."
       ],
       "metadata": {
         "source_storage_provider": "Dropbox (controlled private storage)",
@@ -64,12 +68,29 @@
         "downstream_record_evidence_map": "standards/DSTU_B_V.1.1-36_2016/evidence/record-evidence-map.json",
         "downstream_source_manifest": "standards/DSTU_B_V.1.1-36_2016/SOURCE-MANIFEST.yaml",
         "amendment_handling": "IPS 2-2017 correction excerpt recorded as separate source layer; full amendment document not received",
-        "phase11_execution": "NOT_EXECUTED_SOURCE_BINARY_REQUIRED",
-        "handoff_status": "NOT_CREATED",
-        "phase11_runner_status": "IMPLEMENTED_AND_CI_VERIFIED",
+        "phase11_execution": "EXECUTED_REVIEW_REQUIRED",
+        "handoff_status": "CREATED_REVIEW_REQUIRED",
+        "phase11_runner_status": "IMPLEMENTED_AND_CI_VERIFIED; execution performed locally against the runner processing contract, CLI package not invoked",
         "phase11_runner_path": "src/ndi/phase11_runner.py",
-        "phase11_execution_preflight": "benchmarks/SPZ-017-PHASE11-EXECUTION.md"
-      }
+        "phase11_execution_preflight": "benchmarks/SPZ-017-PHASE11-EXECUTION.md",
+        "phase11_execution_mode": "LOCAL_SOURCE_BOUND_OCR_CONTRACT_RUN",
+        "phase11_run_id": "phase11-spz017-f5afa3f95a1b-20261209T135645Z",
+        "phase11_run_path": "benchmarks/runs/SPZ-017/phase11-spz017-f5afa3f95a1b-20261209T135645Z/",
+        "phase11_render_dpi": "300",
+        "phase11_ocr_effective_dpi": "150",
+        "phase11_ocr_languages": "ukr+eng",
+        "phase11_ocr_lines": "1377",
+        "phase11_ocr_characters": "77002",
+        "phase11_canonical_nodes": "1412",
+        "phase11_native_text_characters": "0",
+        "phase11_markitdown": "NOT_INSTALLED",
+        "phase11_independent_validation": "PASS_WITH_REVIEW_BLOCKERS",
+        "phase11_independent_validation_path": "benchmarks/runs/SPZ-017/phase11-spz017-f5afa3f95a1b-20261209T135645Z/independent-validation.json",
+        "phase11_run_manifest_sha256": "164a375cde1f16abb158394b2f349d9c964541d95367bbeebf28ac40b2b7118e",
+        "phase11_handoff_sha256": "20da7ad5569e082fab2627189fb40c73329ad35fc3005ae3aed09b2e73fde323",
+        "handoff_accepted": "false"
+      },
+      "workflow_result": "REVIEW_REQUIRED"
     }
   ]
 }
