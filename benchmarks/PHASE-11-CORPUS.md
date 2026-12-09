@@ -140,3 +140,13 @@ It contains:
 ### Registration validation
 
 The machine-readable corpus record and its fail-closed state were validated by PR #13 CI run **48313066135**: **223 tests passed**. This validates corpus registration and existing NDI contracts only; it is not a real SPZ-017 Phase 11 document-processing run.
+
+
+### OCR runner implementation (pre-execution)
+
+A source-bound scanned-PDF runner is now implemented at `src/ndi/phase11_runner.py` and exposed as `ndi-phase11`. It verifies exact SHA-256, byte size and page count; renders page images; records per-page image hashes; performs Tesseract OCR; preserves pypdf/MarkItDown observations; emits canonical structure, OCR observations, discrepancy records, a run manifest and a review-only handoff. It never sets an accepted state.
+
+- Dedicated OCR runner CI: 3 passed — https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48315302868
+- NDI full test suite: 225 passed, 1 skipped — https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48315313625
+
+**Important:** these are synthetic-runner tests and corpus-contract tests, not an actual SPZ-017 document run. The exact 4,827,728-byte PDF must be present in the execution workspace before `ndi-phase11` can run.
