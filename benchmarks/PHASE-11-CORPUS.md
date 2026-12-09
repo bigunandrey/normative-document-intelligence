@@ -94,3 +94,44 @@ The exact document is selected only after authoritative source availability and 
 - Document-specific source anomalies remain document-specific evidence and do not weaken the generic contract.
 - No silent fallback from authoritative source to an uncontrolled copy.
 - No `DIGITAL_ACCEPTED` on incomplete evidence.
+
+
+## Corpus item 004 — SPZ-017 / ДСТУ Б В.1.1-36:2016
+
+### Identity and controlled source
+
+- **Document:** ДСТУ Б В.1.1-36:2016 «Визначення категорій приміщень, будинків та зовнішніх установок за вибухопожежною та пожежною небезпекою»
+- **Source form:** 34-page scanned PDF; no native text layer.
+- **Controlled source location:** private Dropbox storage; exact path, file ID, byte size and source identity are recorded in downstream `SOURCE-MANIFEST.yaml` and `evidence/source-artifacts.json`.
+- **Source SHA-256:** `f5afa3f95a1b8c1b9a83a5017cbed66fa7a139735cbc3c2306398fa2a407a221`.
+- **Source identity:** SHA-256 and 4,827,728-byte size matched against the downstream source manifest.
+- **Official publication provenance:** public registry URL and legal source provenance are not independently confirmed; do not mark `AUTHORITATIVE_SOURCE_VERIFIED`.
+
+### Downstream source-bound package
+
+The controlled transcription package is maintained in `fire-protection-normative-data`, revision `1.0.2`, status `REVIEW_REQUIRED`.
+
+It contains:
+- 80 formula records with normalized symbol definitions, explicitly stated units, applicability conditions and per-symbol page references;
+- 8 table records (Tables 1–7 and A.1);
+- Figure A.1 with the original source graph kept primary and a separate non-normative approximation;
+- a 34-page source index and 90-record record-to-source evidence map;
+- a separate limited-scope IPS 2-2017 correction excerpt record. The full amendment document was not received.
+
+### Phase 11 state
+
+`SOURCE_IDENTIFIED` — source hash and controlled source location are known. This item is **not** marked `AUTHORITATIVE_SOURCE_VERIFIED`, `EXECUTED`, `ACCEPTED` or `DIGITAL_ACCEPTED`.
+
+### Blockers before real execution
+
+1. Official publication provenance/source URL must be independently established.
+2. The exact PDF bytes must be made available inside the NDI execution workspace. The current connected Dropbox text-extraction path returns no text for this scanned PDF; no substitute source is used.
+3. The actual current-head Phase 11 workflow must run against those exact bytes and record parser versions, page observations, canonical structure, graphical evidence and discrepancies.
+4. A source-bound handoff to Normative Data must be created only after the actual run; no handoff is claimed at registration time.
+5. Region-level crop coordinates/page-image hashes remain pending; current evidence map is page-level only.
+
+### Source-specific findings to preserve
+
+- Formula (A.9): `φ` is printed but not separately defined; keep the source finding open.
+- Formulas (A.1)/(A.2): the mixed geometric case is not explicitly covered; do not infer a rule.
+- The 2016 base PDF remains unchanged; IPS 2-2017 is a separate, limited-scope correction layer.
