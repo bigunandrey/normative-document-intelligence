@@ -74,3 +74,8 @@ Generic contracts through Phase 10 are recorded as closed at contract/regression
 ## License
 
 TBD.
+
+
+### SPZ-017 Phase 11 artifact retention update — 2026-12-09
+
+Two candidate ZIP archives were located in the controlled Dropbox folder after the initial retention audit: `SPZ-017-Phase11-Evidence-Package.zip` (15,568,985 bytes) and `SPZ-017-Digital-Copy-Working-Package.zip` (20,247,491 bytes). Their names and upload times are promising, but contents have not yet been inspected. Corpus status is `CANDIDATE_ARCHIVES_LOCATED_CONTENT_UNVERIFIED`; no payload-retention or handoff acceptance promotion is implied. See the run-specific `ARTIFACT-RETENTION-AUDIT.md`.
