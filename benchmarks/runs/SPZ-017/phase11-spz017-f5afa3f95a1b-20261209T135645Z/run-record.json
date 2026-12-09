@@ -105,5 +105,27 @@
       "passed": 3,
       "url": "https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48320363243"
     }
+  },
+  "artifact_retention": {
+    "audit_date_utc": "2026-12-09",
+    "status": "PAYLOAD_RETENTION_NOT_VERIFIED",
+    "verified_in_repository": false,
+    "repository_inventory": "The committed run directory contains README.md and run-record.json only; payload files are not present in the repository tree.",
+    "github_actions_inventory": "No artifacts were returned for Phase 11 full-suite run 48320363305, runner test run 48320363243, or the NDI repository artifact listing.",
+    "dropbox_inventory": "Searches for phase11-spz017 and SPZ-017 returned no matches; the approved /Projects/Fire Protection Engine/Engineering Evidence folder contains only dbn-v2-5-56-document-ingestion.zip, which is unrelated to SPZ-017.",
+    "hashes_preserved_in_run_record": true,
+    "payloads_expected": [
+      "canonical_document",
+      "page_ocr",
+      "parser_summary",
+      "discrepancies",
+      "source_page_index",
+      "graphical_verification",
+      "independent_validation",
+      "34 page images",
+      "handoff"
+    ],
+    "sha256_values": "The available payload SHA-256 values remain recorded in artifact_sha256 above; payload bytes and individual page-image hashes were not located.",
+    "action": "Do not claim the bundle is currently accessible. Do not rerun OCR or recreate the bundle as part of this audit. Recover the original execution payload if available; otherwise make a separately approved decision for any new source-bound execution."
   }
 }

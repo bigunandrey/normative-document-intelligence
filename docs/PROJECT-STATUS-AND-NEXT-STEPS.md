@@ -129,3 +129,14 @@ This section supersedes earlier pre-execution statements in this document.
 - Remaining NDI work is limited to canonical/OCR reconciliation, structured evidence-link validation and explicit review-only handoff completion. Page-level run evidence exists; record-level source-region mapping is still incomplete downstream.
 
 Current open PRs at checkpoint: #14 and #15 are Dependabot action-version updates. They are separate from Phase 11 and must be reviewed independently; do not merge them as part of SPZ-017 work.
+
+
+### Phase 11 artifact retention audit — 2026-12-09
+
+A follow-up retention audit found that the Phase 11 run's payload bytes are **not currently verifiable as retained**:
+- NDI run directory contains only `README.md` and `run-record.json`; payload files and 34 page images are not committed.
+- GitHub Actions artifact inventory returned zero artifacts for the Phase 11 full-suite and runner-test runs and zero repository artifacts.
+- Dropbox searches for `phase11-spz017` and `SPZ-017` returned no matches; the approved Engineering Evidence folder contains only the separate DBN ingestion ZIP.
+- Run manifest, handoff and component hashes remain preserved in `run-record.json`, but individual page-image hashes and payload bytes were not located.
+
+The previous claim that the full evidence bundle is retained as a separate execution artifact is therefore superseded by `benchmarks/runs/SPZ-017/phase11-spz017-f5afa3f95a1b-20261209T135645Z/ARTIFACT-RETENTION-AUDIT.md`. Status: `PAYLOAD_RETENTION_NOT_VERIFIED`. Do not claim payload accessibility, promote the handoff, or rerun OCR as part of this preservation audit. Recover the original execution payload if available; any new execution requires a separately scoped decision.
