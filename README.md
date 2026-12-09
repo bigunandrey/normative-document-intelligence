@@ -6,13 +6,17 @@ Open-source framework for converting normative documents into structured, tracea
 
 This repository contains the generic document-intelligence layer for PDF and other normative sources. Domain-specific engineering semantics and calculation engines remain downstream consumers.
 
+## Project status and next steps
+
+Read [Project Status & Next Steps](docs/PROJECT-STATUS-AND-NEXT-STEPS.md) before resuming work. The cross-repository architecture and overall roadmap are maintained in [FPE Project Continuity & Roadmap](https://github.com/bigunandrey/fire-protection-engine/blob/main/docs/PROJECT-CONTINUITY-AND-ROADMAP.md).
+
 ## Protocols
 
 - `docs/DIGITAL-NORMATIVE-DOCUMENT-PROTOCOL.md` — source-derived normative process specification, v2.1.
 - `docs/NDI-DIGITAL-COPY-OPERATING-PROTOCOL.md` — NDI implementation and user-workflow supplement.
-- `docs/IMPLEMENTATION-STATUS-DIGITAL-NORMATIVE-PROTOCOL.md` — current implementation status against the protocol.
-- `docs/ROADMAP-DIGITAL-NORMATIVE-DOCUMENT.md` — current roadmap and definition of done.
-- `docs/PHASE-9-CLOSURE-2026-09-15.md` — Phase 9 UI-shell closure and explicit remaining boundary.
+- `docs/IMPLEMENTATION-STATUS-DIGITAL-NORMATIVE-PROTOCOL.md` — implementation status against the protocol.
+- `docs/ROADMAP-DIGITAL-NORMATIVE-DOCUMENT.md` — phase roadmap and definition of done.
+- `docs/PRODUCT-UI-CONTRACT.md` — closed generic Product UI specification.
 
 ## Protocol pipeline
 
@@ -48,13 +52,7 @@ The executable gate contracts live in `src/ndi/verification.py`; the implementat
 
 ## Digital Copy UI
 
-A dependency-free generic workspace is available through `ndi-ui` (or `python -m`-style integration via `ndi.digital_copy_ui`). It provides PDF intake, persisted job/status inspection, package-local source viewing, graphical-evidence display and an injected workflow-runner boundary. It does not bypass source hashes or acceptance gates.
-
-## Current development strategy
-
-The immediate objective is to finish the **generic PDF → Digital Copy product**, including operational revision/verification workflow, complete generic regression fixtures and reproducible end-to-end execution.
-
-Real normative documents are intentionally deferred as the primary development driver until that generic block is complete. Afterwards, DBN plus a diverse corpus of other normative documents will be used to expose and prioritize the weakest generic subsystems.
+A dependency-free generic workspace is available through `ndi-ui` (or `ndi.digital_copy_ui`). It provides PDF intake, persisted job/status inspection, package-local source viewing, graphical-evidence display and an injected workflow-runner boundary. The full interactive workspace remains under implementation hardening against the closed Product UI Contract.
 
 ## Principles
 
@@ -65,15 +63,13 @@ Real normative documents are intentionally deferred as the primary development d
 - Quality gates are fail-closed.
 - Generic document intelligence is separated from domain-specific engineering logic.
 
-## Current benchmark
+## Current validation corpus
 
-The first real fixture is DBN V.2.5-56:2014 with Changes No. 1 and 2. Source PDFs are not redistributed by default; fixtures are referenced by provenance/hash and may be supplied through appropriately licensed storage.
-
-The repository contains the registered fixture identity and historical multi-parser benchmark evidence. Fresh execution against the 105-page fixture is intentionally deferred until the generic Digital Copy workflow is complete.
+DBN V.2.5-56:2014 with Changes No. 1 and 2 is a registered fixture. Source PDFs are not redistributed by default; they are referenced by provenance/hash and supplied through appropriately licensed storage. Historical multi-parser benchmark evidence is not a substitute for fresh Phase 11 real-corpus execution.
 
 ## Status
 
-The generic engine contracts are substantially implemented and CI-verified. The Phase 9 UI shell is implemented; the current priority is operational revision/verification/handoff lifecycle, followed by generic end-to-end regression. Real-document corpus validation follows these blocks.
+Generic contracts through Phase 10 are recorded as closed at contract/regression level. **Phase 11 real normative corpus validation is the current priority.** Product UI implementation is partial; Phase 12 downstream integration follows Phase 11. See the status and roadmap documents above.
 
 ## License
 
