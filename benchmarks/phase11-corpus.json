@@ -42,6 +42,10 @@
       "source_form": "Scanned PDF (34 pages; no native text layer)",
       "revision": "2016 base text; limited IPS 2-2017 excerpt recorded separately",
       "blockers": [
+        "MarkItDown is not installed in the execution environment; independent parser agreement is not established.",
+        "Official publication provenance/public registry URL is not independently confirmed.",
+        "Independent second-person verification is pending.",
+        "NDI OCR-to-canonical reconciliation and structured evidence-link validation remain pending; normative visual verification of all 80 formulas, 8 tables and Figure A.1 is already recorded in the controlled normative package.",
         "Two candidate Dropbox ZIP archives were located on 2026-12-09 after the initial retention search; archive contents and component hashes remain uninspected, so payload retention is not yet verified."
       ],
       "discrepancies": [
