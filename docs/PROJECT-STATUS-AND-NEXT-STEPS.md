@@ -109,3 +109,23 @@ SPZ-017 has now been registered as a real scanned-document corpus on Draft PR #1
 - The prior attempt to create a Digital Copy from raw OCR is not an authoritative artifact and must not be reused. The actual Digital Copy must be assembled from controlled registers plus source-bound prose/graphics and carry explicit provenance.
 
 Next NDI work: complete Phase 11 canonical reconciliation/evidence and the explicit handoff contract, then rerun current-head checks. Keep UI hardening as a separate P1 track.
+
+
+---
+
+## Live Phase 11 preservation checkpoint — 2026-12-09
+
+This section supersedes earlier pre-execution statements in this document.
+
+- Current `main` baseline at checkpoint: `dab2f07e55c8ab6f3eb709cdec9cd60538d378a8`.
+- SPZ-017 is present in `benchmarks/phase11-corpus.json` with state `EXECUTED`; Phase 11 PR #13 is merged.
+- Source identity: SHA-256 `f5afa3f95a1b8c1b9a83a5017cbed66fa7a139735cbc3c2306398fa2a407a221`; 4,827,728 bytes; 34 scanned pages.
+- Run `phase11-spz017-f5afa3f95a1b-20261209T135645Z`: 34/34 pages rendered; 1,377 OCR lines; 1,412 canonical nodes; mean OCR confidence 86.88; median 94.1.
+- Independent structural validation: `PASS_WITH_REVIEW_BLOCKERS`. Run manifest SHA-256 `164a375cde1f16abb158394b2f349d9c964541d95367bbeebf28ac40b2b7118e`; handoff SHA-256 `20da7ad5569e082fab2627189fb40c73329ad35fc3005ae3aed09b2e73fde323`.
+- The installed `ndi-phase11` CLI was not invoked as a command; the source-bound local run followed the checked-in runner processing contract. Preserve this distinction.
+- Handoff is `REVIEW_REQUIRED`, `accepted=false`; this is parser/corpus evidence, not normative acceptance.
+- MarkItDown is not installed; no independent second-parser agreement is claimed.
+- The controlled Normative Data package remains the sole owner of SPZ-017 transcription. Its already completed graphical audit covers 80 formulas, 8 tables and Figure A.1. **Do not repeat that visual audit or replace controlled registers with OCR.**
+- Remaining NDI work is limited to canonical/OCR reconciliation, structured evidence-link validation and explicit review-only handoff completion. Page-level run evidence exists; record-level source-region mapping is still incomplete downstream.
+
+Current open PRs at checkpoint: #14 and #15 are Dependabot action-version updates. They are separate from Phase 11 and must be reviewed independently; do not merge them as part of SPZ-017 work.
