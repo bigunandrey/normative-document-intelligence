@@ -76,6 +76,14 @@ Generic contracts through Phase 10 are recorded as closed at contract/regression
 TBD.
 
 
-### SPZ-017 Phase 11 artifact retention update — 2026-12-09
+## SPZ-017 integration boundary
 
-Two candidate ZIP archives were located in the controlled Dropbox folder after the initial retention audit: `SPZ-017-Phase11-Evidence-Package.zip` (15,568,985 bytes) and `SPZ-017-Digital-Copy-Working-Package.zip` (20,247,491 bytes). Their names and upload times are promising, but contents have not yet been inspected. Corpus status is `CANDIDATE_ARCHIVES_LOCATED_CONTENT_UNVERIFIED`; no payload-retention or handoff acceptance promotion is implied. See the run-specific `ARTIFACT-RETENTION-AUDIT.md`.
+For SPZ-017, the only canonical digital copy is maintained in `bigunandrey/fire-protection-normative-data`, on its `main` branch, under `standards/DSTU_B_V.1.1-36_2016/`. This repository is a generic ingestion and analysis tool, not a second normative-data repository.
+
+- OCR, parser output, canonicalization and Phase 11 run records are observations and provenance evidence only.
+- NDI must not generate or retain a parallel ZIP-based working copy or evidence package as a prerequisite for the canonical digital copy.
+- Handoff references the exact canonical package revision; it does not transfer normative authority to NDI.
+- Routine NDI maintenance is committed directly to `main`; do not create task-specific branches or PR branches unless the owner explicitly approves an exception.
+- Do not repeat the already completed visual audit of the 80 formulas, 8 tables and Figure A.1 absent a specific discrepancy.
+
+Historical Phase 11 run metadata and component hashes remain useful provenance. The original execution payload is not treated as a required parallel archive; its non-retention must not be confused with loss of the canonical SPZ-017 package.
