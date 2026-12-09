@@ -140,3 +140,19 @@ A follow-up retention audit found that the Phase 11 run's payload bytes are **no
 - Run manifest, handoff and component hashes remain preserved in `run-record.json`, but individual page-image hashes and payload bytes were not located.
 
 The previous claim that the full evidence bundle is retained as a separate execution artifact is therefore superseded by `benchmarks/runs/SPZ-017/phase11-spz017-f5afa3f95a1b-20261209T135645Z/ARTIFACT-RETENTION-AUDIT.md`. Status: `PAYLOAD_RETENTION_NOT_VERIFIED`. Do not claim payload accessibility, promote the handoff, or rerun OCR as part of this preservation audit. Recover the original execution payload if available; any new execution requires a separately scoped decision.
+
+
+---
+
+## Verified text overlay support — 2026-12-09
+
+A generic read-only presentation layer is now available in `src/ndi/verified_text_overlay.py`:
+
+- `build_verified_text_overlay_view` accepts external verified-text overlay payloads.
+- It validates immutable raw-OCR declaration, source SHA-256, typed record IDs, node existence, source-page membership, normalized bbox equality and page-image hashes where the canonical page node carries one.
+- It returns a separate presentation view; it never overwrites `CanonicalNode.text` or `ParserObservation.text`.
+- Table title anchors remain explicitly title-only; the API does not infer table-body geometry.
+- Five regression tests cover formula overlays, table-title anchors, source-hash mismatch, unknown node references and page-only records.
+- GitHub Actions pytest run #372 completed successfully for implementation commit `11bc00c4eb035bd317a8ba0666f781835fa47087`.
+
+The generic NDI repository contains no SPZ-017 normative values. The actual verified formula/table overlays remain in the private Normative Data repository.
