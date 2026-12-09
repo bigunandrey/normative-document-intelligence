@@ -31,6 +31,42 @@
       "authoritative_source": "https://e-construction.gov.ua/laws_detail/3883981694604150151?doc_type=2",
       "state": "CANDIDATE",
       "source_form": "PDF"
+    },
+    {
+      "item_id": "SPZ-017",
+      "title": "ДСТУ Б В.1.1-36:2016 — Визначення категорій приміщень, будинків та зовнішніх установок за вибухопожежною та пожежною небезпекою",
+      "edition": "2016 base edition; limited IPS 2-2017 correction excerpt recorded separately",
+      "authoritative_source": "User-supplied controlled source PDF in private Dropbox; official publication registry URL not independently confirmed",
+      "source_sha256": "f5afa3f95a1b8c1b9a83a5017cbed66fa7a139735cbc3c2306398fa2a407a221",
+      "state": "SOURCE_IDENTIFIED",
+      "source_form": "Scanned PDF (34 pages; no native text layer)",
+      "revision": "2016 base text; limited IPS 2-2017 excerpt recorded separately",
+      "blockers": [
+        "Official publication provenance and public registry URL have not been independently confirmed.",
+        "Source PDF bytes are not yet present in the NDI execution workspace; real Phase 11 processing has not been run.",
+        "Region-level page crops/bounding boxes are not exported; current source evidence mapping is page-level."
+      ],
+      "discrepancies": [
+        "Formula (A.9): φ is printed but not separately defined in the checked source; remains unresolved.",
+        "Formulas (A.1)/(A.2): mixed geometric case is not explicitly covered by the source; no rule is inferred."
+      ],
+      "metadata": {
+        "source_storage_provider": "Dropbox (controlled private storage)",
+        "source_page_count": "34",
+        "source_text_layer": "false",
+        "source_sha256_verified": "true; independently matched against downstream source manifest and byte size",
+        "downstream_repository": "bigunandrey/fire-protection-normative-data",
+        "downstream_package_revision": "1.0.2",
+        "downstream_package_status": "REVIEW_REQUIRED",
+        "downstream_formula_records": "80",
+        "downstream_table_records": "8",
+        "downstream_figure_records": "1",
+        "downstream_record_evidence_map": "standards/DSTU_B_V.1.1-36_2016/evidence/record-evidence-map.json",
+        "downstream_source_manifest": "standards/DSTU_B_V.1.1-36_2016/SOURCE-MANIFEST.yaml",
+        "amendment_handling": "IPS 2-2017 correction excerpt recorded as separate source layer; full amendment document not received",
+        "phase11_execution": "NOT_EXECUTED",
+        "handoff_status": "NOT_CREATED"
+      }
     }
   ]
 }
