@@ -42,33 +42,45 @@
     "mean_line_confidence": 86.88,
     "median_line_confidence": 94.1,
     "lines_below_60_confidence": 113,
-    "lines_below_40_confidence": 30
+    "lines_below_40_confidence": 30,
+    "normative_visual_verification": {
+      "status": "RECORDED_IN_CONTROLLED_NORMATIVE_PACKAGE",
+      "formulas_main_text": "two visual passes, (1)-(68)",
+      "formulas_appendix_a": "two visual passes, (A.1)-(A.12)",
+      "formula_count": 80,
+      "tables": "second visual pass, Tables 1-7 and A.1 (8 tables)",
+      "figure_a1": "visual verification completed; no interpolated coordinates",
+      "evidence_repository": "bigunandrey/fire-protection-normative-data",
+      "evidence_path": "standards/DSTU_B_V.1.1-36_2016/VISUAL-AUDIT-RECORD.md",
+      "source_manifest_path": "standards/DSTU_B_V.1.1-36_2016/SOURCE-MANIFEST.yaml",
+      "note": "NDI OCR output is parser evidence only and does not supersede the completed normative visual verification."
+    }
   },
   "visual_spot_checks": [
     {
       "pdf_page": 32,
       "printed_page": 29,
-      "scope": "Formulas A.8–A.12 and Figure A.1",
-      "finding": "OCR misread φ in A.9; visual source confirms φ. OCR symbol and graph extraction are not accepted."
+      "scope": "Formulas A.8-A.12 and Figure A.1",
+      "finding": "OCR misread phi in A.9. The controlled normative package records the visually verified source symbol phi; this is an OCR discrepancy, not an outstanding formula visual-verification task."
     },
     {
       "pdf_page": 14,
       "printed_page": 11,
       "scope": "Table 3 and formulas (16)/(17)",
-      "finding": "Table and formulas are visible; tabular values require row-by-row manual verification."
+      "finding": "NDI OCR spot-check only; normative table/formula visual verification is already recorded in the controlled package."
     },
     {
       "pdf_page": 19,
       "printed_page": 16,
       "scope": "Table 5 and formulas (31)/(32)",
-      "finding": "OCR substitutions in table cells require manual correction."
+      "finding": "NDI OCR spot-check only; normative table visual verification is already recorded in the controlled package."
     }
   ],
   "blockers": [
-    "Formula/table/symbol/figure visual verification remains pending.",
     "MarkItDown not installed; independent parser comparison pending.",
     "Official publication provenance/public registry URL unconfirmed.",
-    "Independent second-person verification pending."
+    "Independent second-person verification pending.",
+    "NDI OCR-to-canonical reconciliation and structured evidence-link validation remain to be completed; completed normative visual verification is recorded separately in the controlled package."
   ],
   "accepted": false,
   "handoff_status": "REVIEW_REQUIRED",
