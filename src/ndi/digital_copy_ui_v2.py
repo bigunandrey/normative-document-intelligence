@@ -69,7 +69,7 @@ class DigitalCopyUI:
             if isinstance(d,dict):
                 candidate=d.get("document") if isinstance(d.get("document"),dict) else d
                 candidate_nodes=candidate.get("nodes",[]) if isinstance(candidate,dict) else []
-                if candidate_nodes:
+                if isinstance(candidate,dict) and isinstance(candidate_nodes,list):
                     canonical_payload=d
                     nodes=candidate_nodes
                     break
