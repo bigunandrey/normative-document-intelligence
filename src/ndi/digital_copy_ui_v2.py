@@ -113,7 +113,7 @@ class DigitalCopyUI:
                 "<article class='evidence'><h3>"+escape(kind.title())+" "+escape(designation)+"</h3>"
                 "<p class='small'>Record "+escape(record_id)+" · PDF page(s): "+escape(pages)+" · authority: "+escape(item.get("authority",""))+"</p>"
                 "<h4>Verified text</h4><pre>"+escape(item.get("verified_text",""))+"</pre>"
-                "<h4>Original OCR observations (unchanged)</h4>"+("".join(raw_blocks) or "<p class='small'>No OCR node linked; verified text is page-anchored only.</p>")
+                "<h4>Original OCR observations (unchanged)</h4>"+("".join(raw_blocks) or "<p class='small'>No OCR node linked; verified text is page-anchored only.</p>")+
                 "<div>"+("".join(anchor_blocks) or "<p class='small'>No verified OCR-line geometry is available.</p>")+"</div>"
                 "<details><summary>Verification metadata and open findings</summary><pre>"+escape(verification)+"</pre><pre>"+escape(json.dumps(findings,ensure_ascii=False,indent=2))+"</pre></details></article>"
             )
