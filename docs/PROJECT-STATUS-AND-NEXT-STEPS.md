@@ -94,3 +94,18 @@ Machine-readable run records are stored under:
 - Phase 11 runner tests: **3 passed** — https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48320363243
 - The Phase 11 runner CI uses a synthetic PDF fixture; it validates the runner implementation, not SPZ-017 content. SPZ-017 content execution and visual spot-check evidence are recorded separately in the run record.
 - PR #13 remains draft; no merge or promotion to accepted state was performed.
+
+
+---
+
+## Live Phase 11 checkpoint — 2026-12-09
+
+SPZ-017 has now been registered as a real scanned-document corpus on Draft PR #13:
+- Source: 34-page scanned PDF; source SHA-256 `f5afa3f95a1b8c1b9a83a5017cbed66fa7a139735cbc3c2306398fa2a407a221`.
+- OCR/corpus run: 34/34 pages processed; 1,412 canonical nodes; OCR confidence mean 86.88, median 94.1.
+- Current-head GitHub Actions for PR #13: `phase11-runner` and `tests` both completed successfully.
+- Handoff/acceptance remains fail-closed: this run is parser/corpus evidence, not normative acceptance. The controlled package remains `REVIEW_REQUIRED`.
+- Do not repeat the completed source visual audit of formulas (1)–(68), (A.1)–(A.12), tables 1–7 and A.1, or Figure A.1. Do not use OCR output to replace the controlled formula/table registers.
+- The prior attempt to create a Digital Copy from raw OCR is not an authoritative artifact and must not be reused. The actual Digital Copy must be assembled from controlled registers plus source-bound prose/graphics and carry explicit provenance.
+
+Next NDI work: complete Phase 11 canonical reconciliation/evidence and the explicit handoff contract, then rerun current-head checks. Keep UI hardening as a separate P1 track.
