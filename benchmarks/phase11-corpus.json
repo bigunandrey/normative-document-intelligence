@@ -42,11 +42,7 @@
       "source_form": "Scanned PDF (34 pages; no native text layer)",
       "revision": "2016 base text; limited IPS 2-2017 excerpt recorded separately",
       "blockers": [
-        "MarkItDown is not installed in the execution environment; independent parser agreement is not established.",
-        "Official publication provenance/public registry URL is not independently confirmed.",
-        "Independent second-person verification is pending.",
-        "NDI OCR-to-canonical reconciliation and structured evidence-link validation remain pending; normative visual verification of all 80 formulas, 8 tables and Figure A.1 is already recorded in the controlled normative package.",
-        "Phase 11 artifact payload retention is not verified: component hashes remain in run-record.json, but payload bytes and individual page-image hashes were not located; see ARTIFACT-RETENTION-AUDIT.md."
+        "Two candidate Dropbox ZIP archives were located on 2026-12-09 after the initial retention search; archive contents and component hashes remain uninspected, so payload retention is not yet verified."
       ],
       "discrepancies": [
         "pypdf found no native text layer; document is scanned and OCR-dependent.",
@@ -96,11 +92,27 @@
         "phase11_runner_ci_result": "3 passed",
         "phase11_ci_verified_head": "23b040725713b3320416cfda457ffcfa4bc27261",
         "normative_visual_verification": "COMPLETED; 80 formulas (1)-(68), (A.1)-(A.12) received two visual passes; Tables 1-7 and A.1 received second visual pass; Figure A.1 visually verified. Evidence: bigunandrey/fire-protection-normative-data/standards/DSTU_B_V.1.1-36_2016/VISUAL-AUDIT-RECORD.md and SOURCE-MANIFEST.yaml.",
-        "phase11_artifact_retention": "PAYLOAD_RETENTION_NOT_VERIFIED",
+        "phase11_artifact_retention": "CANDIDATE_ARCHIVES_LOCATED_CONTENT_UNVERIFIED",
         "phase11_artifact_retention_audit": "benchmarks/runs/SPZ-017/phase11-spz017-f5afa3f95a1b-20261209T135645Z/ARTIFACT-RETENTION-AUDIT.md",
         "phase11_page_hash_status": "REPORTED_COMPUTED_NOT_PERSISTED",
-        "phase11_page_image_payloads": "NOT_LOCATED",
-        "phase11_handoff": "REVIEW_REQUIRED; accepted=false"
+        "phase11_page_image_payloads": "CANDIDATE_ARCHIVES_NOT_INSPECTED",
+        "phase11_handoff": "REVIEW_REQUIRED; accepted=false",
+        "phase11_candidate_archives": [
+          {
+            "name": "SPZ-017-Phase11-Evidence-Package.zip",
+            "path": "/Standarts/Ukrainian/FireProtection/ДСТУ Б.В.1.1-36_Категорії приміщень/SPZ-017-Phase11-Evidence-Package.zip",
+            "size_bytes": 15568985,
+            "dropbox_server_modified": "2026-12-09T16:59:20Z",
+            "dropbox_content_hash": "3060cbe1f075eaa49d989332a01402076a0dcb9690291a047293e498346ad64b"
+          },
+          {
+            "name": "SPZ-017-Digital-Copy-Working-Package.zip",
+            "path": "/Standarts/Ukrainian/FireProtection/ДСТУ Б.В.1.1-36_Категорії приміщень/SPZ-017-Digital-Copy-Working-Package.zip",
+            "size_bytes": 20247491,
+            "dropbox_server_modified": "2026-12-09T16:59:30Z",
+            "dropbox_content_hash": "5dc4afaf8b48d1713aba7e8aafd81f5a7b4c9ce030f67367aa1a17dbe86f916e"
+          }
+        ]
       },
       "workflow_result": "REVIEW_REQUIRED"
     }
