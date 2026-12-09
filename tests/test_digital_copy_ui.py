@@ -217,7 +217,7 @@ def test_verified_text_overlay_is_rendered_separately_and_links_to_source_region
     assert b"VERIFIED FORMULA: " in page
     assert b"RAW OCR: " in page
     assert b"FORMULA_OCR_LINE" in page
-    assert b'data-node="ocr-1"' in page
+    assert b"data-node='ocr-1'" in page
 
 
 def test_ui_fails_closed_when_verified_overlay_source_hash_does_not_match(tmp_path: Path):
