@@ -2,7 +2,7 @@
 
 ## Finding
 
-<badge>PAYLOAD_RETENTION_NOT_VERIFIED</badge>
+**Status:** `PAYLOAD_RETENTION_NOT_VERIFIED`
 
 The committed run record preserves the hashes and execution metadata for the Phase 11 outputs, but the actual payload bytes were not located during this audit. The earlier README statement that the complete evidence bundle was retained as a separate execution artifact is therefore not currently verifiable.
 
