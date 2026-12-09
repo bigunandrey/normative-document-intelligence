@@ -88,7 +88,12 @@
         "phase11_independent_validation_path": "benchmarks/runs/SPZ-017/phase11-spz017-f5afa3f95a1b-20261209T135645Z/independent-validation.json",
         "phase11_run_manifest_sha256": "164a375cde1f16abb158394b2f349d9c964541d95367bbeebf28ac40b2b7118e",
         "phase11_handoff_sha256": "20da7ad5569e082fab2627189fb40c73329ad35fc3005ae3aed09b2e73fde323",
-        "handoff_accepted": "false"
+        "handoff_accepted": "false",
+        "phase11_full_suite_ci_run": "48320363305",
+        "phase11_full_suite_ci_result": "225 passed; 1 skipped",
+        "phase11_runner_ci_run": "48320363243",
+        "phase11_runner_ci_result": "3 passed",
+        "phase11_ci_verified_head": "23b040725713b3320416cfda457ffcfa4bc27261"
       },
       "workflow_result": "REVIEW_REQUIRED"
     }
