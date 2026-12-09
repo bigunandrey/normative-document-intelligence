@@ -150,3 +150,38 @@ A source-bound scanned-PDF runner is now implemented at `src/ndi/phase11_runner.
 - NDI full test suite: 225 passed, 1 skipped — https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48315313625
 
 **Important:** these are synthetic-runner tests and corpus-contract tests, not an actual SPZ-017 document run. The exact 4,827,728-byte PDF must be present in the execution workspace before `ndi-phase11` can run.
+
+
+### Status correction — actual source processing completed
+
+The previous pre-execution note is superseded by the actual Phase 11 run recorded below. The source PDF is now present in the execution workspace, rendered and OCR-processed. The run is `EXECUTED` at corpus level with `REVIEW_REQUIRED` workflow result; it is not accepted. The earlier statement that source bytes were unavailable no longer applies.
+
+
+### Actual SPZ-017 Phase 11 source-bound run — 2026-12-09
+
+The exact user-supplied PDF was attached to the execution workspace and independently re-hashed before processing:
+
+- SHA-256: `f5afa3f95a1b8c1b9a83a5017cbed66fa7a139735cbc3c2306398fa2a407a221`
+- Size: 4,827,728 bytes; 34 pages.
+- Rendered page images: 34 at 300 DPI, each with a page-image SHA-256.
+- OCR: Tesseract 5.5.0, `ukr+eng`, effective OCR input 150 DPI.
+- OCR observations: 1,377 lines; 77,002 characters including line separators.
+- Canonical structure: 1,412 nodes (34 page nodes, 1,377 paragraph nodes, 1 document node).
+- Native text: 0 characters; the source is scanned.
+- MarkItDown: not installed; no independent MarkItDown result is claimed.
+
+**Execution provenance:** the local source-bound processing followed the checked-in Phase 11 runner's processing contract and produced its canonical/evidence/handoff artifact shape. The installed `ndi-phase11` CLI itself was not invoked as a command. This distinction is retained in the run manifest.
+
+Run ID: `phase11-spz017-f5afa3f95a1b-20261209T135645Z`.
+
+Independent structural validation: `PASS_WITH_REVIEW_BLOCKERS`. It confirmed source identity, page count, all 34 page-image hashes, OCR presence on every page, canonical node count, parent links, normalized bounding boxes and fail-closed handoff state.
+
+Visual spot checks:
+- PDF page 32 / printed page 29: formulas A.8–A.12 and Figure A.1 are present. OCR misreads `φ` in A.9; visual source confirms the symbol. This is a material OCR limitation.
+- PDF page 14 / printed page 11: Table 3 and formulas (16)/(17) are present; tabular values require row-by-row verification.
+- PDF page 19 / printed page 16: Table 5 and formulas (31)/(32) are present; OCR substitutions require manual correction.
+
+The run and handoff remain `REVIEW_REQUIRED`, `accepted: false`. No `DIGITAL_ACCEPTED` claim is made. Remaining blockers are graphical/region-level verification, MarkItDown/second-parser comparison, official publication provenance and independent second-person verification.
+
+Machine-readable run records are stored under:
+`benchmarks/runs/SPZ-017/phase11-spz017-f5afa3f95a1b-20261209T135645Z/`.
