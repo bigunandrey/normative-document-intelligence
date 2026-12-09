@@ -59,3 +59,29 @@ The loader does not change `CanonicalDocument`, `CanonicalNode`, or parser obser
 - No table-body geometry is inferred from a table-title bbox.
 - No normative acceptance decision is made by this presentation utility.
 - The overlay's external authority, review status and open findings must remain visible to the consuming UI.
+
+
+## Digital Copy UI integration
+
+The active workspace entry point is `ndi.digital_copy_ui` (backed by `digital_copy_ui_v2`). When a job has the relevant artifacts attached, it renders a **Verified Text Overlay** section separately from the Digital Copy's raw parser structure.
+
+Artifact keys:
+
+- `canonical`, `canonical_document` or `digital_revision`: canonical document JSON.
+- `verified_formula_overlay`: external formula overlay JSON.
+- `verified_table_overlay`: external table overlay JSON.
+- `verified_text_overlay`: optional combined/other verified overlay JSON.
+
+Each overlay artifact value is a path relative to the job artifact root (or an absolute path confined to that root). The UI reconstructs the canonical model and calls `build_verified_text_display`, which validates the overlay before any verified text is rendered.
+
+The view presents:
+- verified transcription and its external authority;
+- original canonical OCR node text and parser observations, including confidence;
+- verification metadata and open findings;
+- source-page references and source-region navigation for validated anchors.
+
+A source-region button navigates to the corresponding PDF page and highlights the existing normalized OCR-line bbox. Formula-line anchors and table-title-line anchors retain their declared scope. A table-title bbox is never drawn or described as the table-body region.
+
+If the source hash, node identity, page, bbox or page-image hash validation fails, the UI fails closed and does not render the overlay's verified text. If no canonical artifact is attached, the overlay is not rendered. Raw OCR and canonical source artifacts are never modified.
+
+The UI capability is generic and does not automatically fetch the private Normative Data repository. A downstream job must explicitly attach the exact versioned overlay and matching canonical artifacts. Synthetic UI regression tests validate the rendering/validation path; they are not evidence that a specific private SPZ-017 job has already been wired to these artifacts.

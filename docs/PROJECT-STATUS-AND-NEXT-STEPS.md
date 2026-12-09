@@ -156,3 +156,23 @@ A generic read-only presentation layer is now available in `src/ndi/verified_tex
 - GitHub Actions pytest run #372 completed successfully for implementation commit `11bc00c4eb035bd317a8ba0666f781835fa47087`.
 
 The generic NDI repository contains no SPZ-017 normative values. The actual verified formula/table overlays remain in the private Normative Data repository.
+
+
+---
+
+## Verified OCR overlay and Digital Copy UI checkpoint — 2026-12-09
+
+The verified-text overlay support has progressed from a validation API to a generic, read-only Digital Copy UI path.
+
+- `src/ndi/verified_text_overlay.py`: validates source SHA-256, external authority, typed record IDs, OCR node references, source-page membership, normalized bbox equality and page-image hashes where supplied.
+- `src/ndi/verified_text_overlay_ui.py`: reconstructs the canonical model from its JSON representation and creates a display view containing verified text and the original OCR observations as separate fields.
+- `src/ndi/digital_copy_ui_v2.py`: adds a **Verified Text Overlay** section. It displays verified transcription, unchanged raw OCR/parser observations, confidence, authority, verification metadata and open findings.
+- Validated OCR-line/title-line anchors can be opened from the UI; the source PDF viewer navigates to the page and highlights the existing normalized bbox.
+- Hash or anchor validation failure is fail-closed: the verified text is not rendered. A page-only record remains unlinked; no node or coordinates are fabricated.
+- Table title geometry is explicitly title-only; no table-body geometry is inferred.
+- New helper and UI tests cover raw/verified separation, source-hash mismatch, page-only records, source-region navigation and fail-closed rendering.
+- GitHub Actions run #381 on commit `34daf2f49a3ef6ad6e50cfb904f0c5cbfbeb2978`: **235 passed, 1 skipped**.
+
+**Integration boundary:** this is a generic UI capability tested with synthetic job artifacts. It does not automatically retrieve the private `fire-protection-normative-data` overlays, and it does not claim that a real SPZ-017 job is already wired to them. The real SPZ-017 normative registers and verified overlays remain authoritative only in Normative Data. No duplicate normative register is created in NDI.
+
+Next: define and execute the explicit, hash-bound artifact handoff for a real Digital Copy job; then continue remaining page-region mapping only where source evidence permits. Keep SPZ-017 at `REVIEW_REQUIRED` until its independent verification, provenance/validity and other acceptance gates pass.

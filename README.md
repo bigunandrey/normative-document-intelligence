@@ -53,7 +53,7 @@ The executable gate contracts live in `src/ndi/verification.py`; the implementat
 
 ## Digital Copy UI
 
-A dependency-free generic workspace is available through `ndi-ui` (or `ndi.digital_copy_ui`). It provides PDF intake, persisted job/status inspection, package-local source viewing, graphical-evidence display and an injected workflow-runner boundary. The full interactive workspace remains under implementation hardening against the closed Product UI Contract.
+A dependency-free generic workspace is available through `ndi-ui` (or `ndi.digital_copy_ui`). It provides PDF intake, persisted job/status inspection, package-local source viewing, graphical-evidence display, an injected workflow-runner boundary and a read-only **Verified Text Overlay** view when matching canonical and verified-overlay artifacts are attached. Verified text is rendered separately from immutable raw OCR; validated source bboxes support PDF page navigation/highlighting, and invalid overlays fail closed. The generic UI path is covered by current CI; wiring a specific private downstream normative-data job remains an explicit handoff task.
 
 ## Principles
 
