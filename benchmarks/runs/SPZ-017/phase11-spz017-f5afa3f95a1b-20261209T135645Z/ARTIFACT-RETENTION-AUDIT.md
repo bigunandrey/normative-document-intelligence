@@ -55,3 +55,21 @@ The project owner has clarified that SPZ-017 must have one working digital copy 
 The two Dropbox ZIPs listed in the supplemental search are therefore retained here only as historical audit observations (they were found in Dropbox; their contents were not inspected). They do not establish payload retention and are not acceptance blockers for the canonical SPZ-017 package. Their cleanup in Dropbox is a separate file-management action and remains pending owner confirmation of the exact deletion targets.
 
 **Revised disposition:** `NONCANONICAL_CANDIDATES_NOT_ADMITTED`. The historical run payload bytes remain unverified/not retained; the canonical normative package is maintained independently from that run payload.
+
+
+---
+
+## Superseding Dropbox extraction update — 2026-12-09
+
+This update supersedes the earlier Dropbox inventory statements above for the current storage state. The earlier search was accurate at the time it ran; the payload was subsequently recovered, extracted by the owner, and the ZIP archives were then deleted.
+
+- Extracted evidence folder: `/Standarts/Ukrainian/FireProtection/ДСТУ Б.В.1.1-36_Категорії приміщень/SPZ-017-Phase11/`.
+- Dropbox recursive inventory: 44 files and 3 directories. The `page-images/` directory contains exactly 34 PNG files; `ocr/page-observations.json` and `canonical/document-structure.json` are present, along with the run manifest, source page index, discrepancies, parser summary, handoff and validation artifacts.
+- The recovered archive was validated before extraction: 8 manifest artifact SHA-256 values matched the archive payload, and all 34 page-image SHA-256 values matched the archived `source-page-index.json`. The 34 page-image SHA-256 values are persisted in the NData `evidence/source-pages.json` register.
+- The Dropbox connector confirmed the extracted filenames and file sizes. A second byte-level SHA-256 pass over the extracted PNG files has not been performed because the connector does not expose their raw bytes. Do not claim that post-extraction byte identity has been independently rechecked.
+- The owner deleted both ZIP files after extraction. The extracted folder remains the retained auxiliary evidence copy; do not restore/recreate the ZIPs.
+- This payload is not a second canonical normative copy. The sole canonical SPZ-017 digital copy remains `bigunandrey/fire-protection-normative-data@main`. OCR/canonical content is parser evidence and must be reconciled to controlled NData records before use.
+
+**Current retention disposition:** `EXTRACTED_AUXILIARY_PAYLOAD_RETAINED_IN_DROPBOX; POST_EXTRACTION_PNG_REHASH_PENDING`.
+
+The historical `run-record.json` is immutable evidence of the original execution and its embedded `artifact_retention` field reflects an earlier inventory snapshot. This addendum is the later storage-state update; do not rewrite the original run record or rerun OCR.
