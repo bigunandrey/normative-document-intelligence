@@ -12,10 +12,11 @@ import fitz
 
 from .digital_copy_package import persist_package
 from .digital_copy_workflow import DigitalCopyJob, DigitalCopySource, DigitalCopyStatus, load_job, new_job, persist_job_file
+from .verified_text_overlay_ui import build_verified_text_display
 
 Runner=Callable[[DigitalCopyJob],DigitalCopyJob]
 Archiver=Callable[[DigitalCopyJob],DigitalCopyJob]
-VIEWS=("Overview","Extraction","Structure","Discrepancies","Digital Copy","Graphical Verification","Verification","Acceptance","Revision History","Export / Handoff")
+VIEWS=("Overview","Extraction","Structure","Discrepancies","Digital Copy","Graphical Verification","Verification","Acceptance","Revision History","Export / Handoff","Verified Text")
 STATES=(DigitalCopyStatus.NEW,DigitalCopyStatus.IDENTIFYING,DigitalCopyStatus.EXTRACTING,DigitalCopyStatus.RECONCILING,DigitalCopyStatus.DIGITALIZING,DigitalCopyStatus.GRAPHICAL_VERIFICATION,DigitalCopyStatus.VERIFICATION_REQUIRED,DigitalCopyStatus.REGRESSION_REQUIRED,DigitalCopyStatus.DIGITAL_ACCEPTED,DigitalCopyStatus.BLOCKED)
 
 
@@ -62,12 +63,67 @@ class DigitalCopyUI:
     def _detail(self,j):
         ge=self._artifact(j,"graphical_evidence");ev=ge.get("items",[]) if isinstance(ge,dict) and isinstance(ge.get("items"),list) else []
         nodes=[]
+        canonical_payload=None
         for name in ("canonical","canonical_document","digital_revision"):
             d=self._artifact(j,name)
             if isinstance(d,dict):
-                nodes=d.get("nodes",[])
-                if not nodes and isinstance(d.get("document"),dict):nodes=d["document"].get("nodes",[])
-                if nodes:break
+                candidate=d.get("document") if isinstance(d.get("document"),dict) else d
+                candidate_nodes=candidate.get("nodes",[]) if isinstance(candidate,dict) else []
+                if candidate_nodes:
+                    canonical_payload=d
+                    nodes=candidate_nodes
+                    break
+        overlay_payloads=[]
+        for name in ("verified_formula_overlay","verified_table_overlay","verified_text_overlay"):
+            payload=self._artifact(j,name)
+            if isinstance(payload,dict):
+                overlay_payloads.append(payload)
+        verified_display=None
+        verified_error=None
+        if overlay_payloads:
+            if canonical_payload is None:
+                verified_error="Verified text overlay is present, but no canonical document artifact is available."
+            else:
+                try:
+                    verified_display=build_verified_text_display(canonical_payload,overlay_payloads)
+                except (ValueError,KeyError,TypeError) as exc:
+                    verified_error="Overlay validation failed closed: "+str(exc)
+        verified_items=verified_display.get("items",[]) if verified_display else []
+        verified_regions=[]
+        verified_cards=[]
+        for item in verified_items:
+            record_id=item["record_id"]
+            designation=item.get("designation") or record_id
+            kind=item.get("element_kind","verified")
+            pages=", ".join(str(x) for x in item.get("source_pages",[])) or "not specified"
+            raw_blocks=[]
+            for raw in item.get("raw_ocr",[]):
+                raw_blocks.append("<div class='small'>"+escape(raw["node_id"])+" · "+escape(raw.get("node_type",""))+"</div><pre>"+escape(raw.get("text",""))+"</pre>")
+                for obs in raw.get("observations",[]):
+                    raw_blocks.append("<div class='small'>"+escape(obs.get("parser",""))+" "+escape(obs.get("parser_version",""))+" · confidence "+escape(str(obs.get("confidence") if obs.get("confidence") is not None else "n/a"))+"</div><pre>"+escape(obs.get("text",""))+"</pre>")
+            anchor_blocks=[]
+            for anchor in item.get("anchors",[]):
+                region=dict(anchor)
+                region["record_id"]=record_id
+                verified_regions.append(region)
+                anchor_blocks.append("<button type='button' class='verified-jump' data-node='"+escape(anchor["node_id"])+"'>Open source region · page "+escape(str(anchor["page"]))+"</button> <span class='small'>"+escape(anchor["anchor_scope"])+"</span>")
+            findings=item.get("open_findings",[])
+            verification=json.dumps(item.get("verification",{}),ensure_ascii=False,sort_keys=True,indent=2)
+            verified_cards.append(
+                "<article class='evidence'><h3>"+escape(kind.title())+" "+escape(designation)+"</h3>"
+                "<p class='small'>Record "+escape(record_id)+" · PDF page(s): "+escape(pages)+" · authority: "+escape(item.get("authority",""))+"</p>"
+                "<h4>Verified text</h4><pre>"+escape(item.get("verified_text",""))+"</pre>"
+                "<h4>Original OCR observations (unchanged)</h4>"+("".join(raw_blocks) or "<p class='small'>No OCR node linked; verified text is page-anchored only.</p>")
+                "<div>"+("".join(anchor_blocks) or "<p class='small'>No verified OCR-line geometry is available.</p>")+"</div>"
+                "<details><summary>Verification metadata and open findings</summary><pre>"+escape(verification)+"</pre><pre>"+escape(json.dumps(findings,ensure_ascii=False,indent=2))+"</pre></details></article>"
+            )
+        verified_section=(
+            "<section id='v10' class='card'><h2>Verified Text Overlay</h2>"
+            "<p class='small'>Read-only presentation layer. The verified transcription is shown separately from immutable raw OCR; source registers remain authoritative.</p>"
+            +("<p class='danger'>"+escape(verified_error)+"</p>" if verified_error else "")
+            +("".join(verified_cards) if verified_cards else ("<p class='small'>No validated verified-text overlay is attached to this Digital Copy.</p>" if not verified_error else ""))
+            +"</section>"
+        )
         ds=[]
         for name in ("discrepancies","external_comparison","reconciliation"):
             d=self._artifact(j,name)
@@ -90,8 +146,8 @@ class DigitalCopyUI:
         body+="<section id='v6' class='card'><h2>Verification</h2><pre>"+escape(json.dumps(j.metadata.get("verification",{}),ensure_ascii=False,sort_keys=True,indent=2))+"</pre></section>"
         body+="<section id='v7' class='card "+("success" if j.accepted else "danger")+"'><h2>Acceptance</h2><b>"+("DIGITAL_ACCEPTED" if j.accepted else "NOT ACCEPTED")+"</b><p>Derived from engine gates; not manually selectable.</p><ul>"+"".join("<li>"+escape(x)+"</li>" for x in j.blockers)+"</ul></section>"
         body+="<section id='v8' class='card'><h2>Revision History</h2><p>Revision <code>"+escape(j.revision_id or "not locked")+"</code><br>Source SHA-256 <code>"+escape(j.source.sha256)+"</code></p>"+arch+"</section>"
-        body+="<section id='v9' class='card'><h2>Export / Handoff</h2><p>Exact revision, source hash, manifest and evidence hashes define the handoff.</p>"+arch+"</section></section></div>"
-        js="""<script>const E=__E__,J='__J__';let p=1,z=1;const i=document.getElementById('pdf'),c=document.getElementById('cv'),x=c.getContext('2d');function r(){i.src='/jobs/'+J+'/page/'+p+'.png';}i.onload=()=>{c.width=i.clientWidth;c.height=i.clientHeight;x.clearRect(0,0,c.width,c.height);const s=c.clientWidth/i.naturalWidth;E.forEach(e=>{let q=e.region||{};if(Number(q.page)==p){x.strokeStyle='#d22';x.strokeRect(Number(q.x0||0)*s,Number(q.y0||0)*s,(Number(q.x1||0)-Number(q.x0||0))*s,(Number(q.y1||0)-Number(q.y0||0))*s)}})};prev.onclick=()=>{if(p>1){p--;r()}};next.onclick=()=>{p++;r()};pg.onchange=e=>{p=Math.max(1,Number(e.target.value));r()};zin.onclick=()=>{z=Math.min(2,z+.25);i.style.width=(z*100)+'%'};zout.onclick=()=>{z=Math.max(.5,z-.25);i.style.width=(z*100)+'%'};r();</script>""".replace("__E__",json.dumps(ev,ensure_ascii=False)).replace("__J__",j.job_id)
+        body+="<section id='v9' class='card'><h2>Export / Handoff</h2><p>Exact revision, source hash, manifest and evidence hashes define the handoff.</p>"+arch+"</section>"+verified_section+"</section></div>"
+        js="""<script>const E=__E__,V=__V__,J='__J__';let p=1,z=1,selected=null;const i=document.getElementById('pdf'),c=document.getElementById('cv'),x=c.getContext('2d');function draw(){c.width=i.clientWidth;c.height=i.clientHeight;x.clearRect(0,0,c.width,c.height);const s=c.clientWidth/i.naturalWidth;E.forEach(e=>{let q=e.region||{};if(Number(q.page)==p){x.strokeStyle='#d22';x.strokeRect(Number(q.x0||0)*s,Number(q.y0||0)*s,(Number(q.x1||0)-Number(q.x0||0))*s,(Number(q.y1||0)-Number(q.y0||0))*s)}});V.forEach(v=>{if(Number(v.page)!==p)return;const b=v.bbox_normalized||{},x0=Number(b.left||0)*c.width,y0=Number(b.top||0)*c.height,x1=Number(b.right||0)*c.width,y1=Number(b.bottom||0)*c.height;x.strokeStyle=v.node_id===selected?'#ff8c00':'#1683d8';x.lineWidth=3;x.strokeRect(x0,y0,x1-x0,y1-y0);});}function r(){i.src='/jobs/'+J+'/page/'+p+'.png';document.getElementById('pg').value=p;}i.onload=draw;document.querySelectorAll('.verified-jump').forEach(b=>b.onclick=()=>{const v=V.find(x=>x.node_id===b.dataset.node);if(v){p=Number(v.page);selected=v.node_id;r();}});prev.onclick=()=>{if(p>1){p--;r()}};next.onclick=()=>{p++;r()};pg.onchange=e=>{p=Math.max(1,Number(e.target.value));r()};zin.onclick=()=>{z=Math.min(2,z+.25);i.style.width=(z*100)+'%';draw()};zout.onclick=()=>{z=Math.max(.5,z-.25);i.style.width=(z*100)+'%';draw()};r();</script>""".replace("__E__",json.dumps(ev,ensure_ascii=False)).replace("__V__",json.dumps(verified_regions,ensure_ascii=False)).replace("__J__",j.job_id)
         return _page("Digital Copy",body+js)
     def __call__(self,environ,start):
         m=environ.get("REQUEST_METHOD","GET").upper();path=unquote(environ.get("PATH_INFO","/"))
