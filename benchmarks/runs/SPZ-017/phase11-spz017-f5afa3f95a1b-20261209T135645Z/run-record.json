@@ -74,11 +74,24 @@
   "handoff_status": "REVIEW_REQUIRED",
   "artifact_sha256": {
     "canonical_document": "3afae1c32066c17cbc22d828b94390bb9efba481632f15ac15c1659e9f7f1208",
-    "page_ocr": "0c603a67e01904a162973f9e3d744b81941e991594c677c3e58c53b269aaf3d2",
-    "parser_summary": "2b15027e293f1c80a0c066c73d7b1bb32d957e6b8a690c1fcd68e931a48792c8",
+    "page_ocr": "f5890ef92391780080f75ec169052daba7abe7c107286534e6cd4134ea0afe78",
+    "parser_summary": "876e1a9d4375c7544b90d00c28c2f25168e05357c62fff0f10c7edfd3619dcb3",
     "discrepancies": "da9c2f30cea77be472c7b73cf50b3647d8d25a4c5217ae0d6bdb353ab71190cc",
-    "source_page_index": "073b6a74ef7fc6bc926820e3aa6177356033f5fec9031ada35f7ef708dfd6a78",
+    "source_page_index": "b027f7faa2bbd05faa1f8fd58348d0b478de6df478ff7c57bde536ce1d00ad4c",
     "graphical_verification": "dba7e5037502636f0d58285dabb787498574f370f0c002c6255edc5ed327db30",
     "independent_validation": "f7aa4a911dd69e9e5737eb1baaf111dc7b3516d35dd7aa7ddcd02ac3008e2a66"
+  },
+  "github_ci": {
+    "full_suite": {
+      "run_id": 48320363305,
+      "passed": 225,
+      "skipped": 1,
+      "url": "https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48320363305"
+    },
+    "phase11_runner": {
+      "run_id": 48320363243,
+      "passed": 3,
+      "url": "https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48320363243"
+    }
   }
 }
