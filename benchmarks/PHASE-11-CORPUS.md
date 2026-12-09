@@ -185,3 +185,11 @@ The run and handoff remain `REVIEW_REQUIRED`, `accepted: false`. No `DIGITAL_ACC
 
 Machine-readable run records are stored under:
 `benchmarks/runs/SPZ-017/phase11-spz017-f5afa3f95a1b-20261209T135645Z/`.
+
+
+### GitHub CI after execution registration
+
+- Full NDI regression on the updated branch: **225 passed, 1 skipped** — https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48320363305
+- Phase 11 runner tests: **3 passed** — https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48320363243
+- The Phase 11 runner CI uses a synthetic PDF fixture; it validates the runner implementation, not SPZ-017 content. SPZ-017 content execution and visual spot-check evidence are recorded separately in the run record.
+- PR #13 remains draft; no merge or promotion to accepted state was performed.
