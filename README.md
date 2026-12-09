@@ -17,6 +17,7 @@ Read [Project Status & Next Steps](docs/PROJECT-STATUS-AND-NEXT-STEPS.md) before
 - `docs/IMPLEMENTATION-STATUS-DIGITAL-NORMATIVE-PROTOCOL.md` — implementation status against the protocol.
 - `docs/ROADMAP-DIGITAL-NORMATIVE-DOCUMENT.md` — phase roadmap and definition of done.
 - `docs/PRODUCT-UI-CONTRACT.md` — closed generic Product UI specification.
+- `docs/VERIFIED-TEXT-OVERLAYS.md` — read-only contract for presenting externally verified text without mutating parser observations.
 
 ## Protocol pipeline
 
