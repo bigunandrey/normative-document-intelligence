@@ -135,3 +135,8 @@ It contains:
 - Formula (A.9): `φ` is printed but not separately defined; keep the source finding open.
 - Formulas (A.1)/(A.2): the mixed geometric case is not explicitly covered; do not infer a rule.
 - The 2016 base PDF remains unchanged; IPS 2-2017 is a separate, limited-scope correction layer.
+
+
+### Registration validation
+
+The machine-readable corpus record and its fail-closed state were validated by PR #13 CI run **48313066135**: **223 tests passed**. This validates corpus registration and existing NDI contracts only; it is not a real SPZ-017 Phase 11 document-processing run.
