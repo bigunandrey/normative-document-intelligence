@@ -32,3 +32,17 @@ These hashes are useful integrity references, but they do not substitute for the
 - If it cannot be recovered, any new source-bound execution must be a separately scoped and approved action; it must not be presented as the original 2026-12-09 run.
 
 This audit changes no normative transcription, formula, table value, or acceptance status.
+
+
+## Supplemental Dropbox search — 2026-12-09 17:xx UTC
+
+Two candidate archives were subsequently located in the controlled Dropbox source folder. They were uploaded after the original retention search, so the earlier search result remains historically accurate but is superseded as the latest location check.
+
+| Candidate | Dropbox path | Size (bytes) | Dropbox server modified (UTC) | Dropbox content_hash |
+|---|---|---:|---|---|
+| `SPZ-017-Phase11-Evidence-Package.zip` | `/Standarts/Ukrainian/FireProtection/ДСТУ Б.В.1.1-36_Категорії приміщень/SPZ-017-Phase11-Evidence-Package.zip` | 15,568,985 | 2026-12-09T16:59:20Z | `3060cbe1f075eaa49d989332a01402076a0dcb9690291a047293e498346ad64b` |
+| `SPZ-017-Digital-Copy-Working-Package.zip` | `/Standarts/Ukrainian/FireProtection/ДСТУ Б.В.1.1-36_Категорії приміщень/SPZ-017-Digital-Copy-Working-Package.zip` | 20,247,491 | 2026-12-09T16:59:30Z | `5dc4afaf8b48d1713aba7e8aafd81f5a7b4c9ce030f67367aa1a17dbe86f916e` |
+
+Dropbox metadata confirms both are downloadable ZIP files. The Dropbox content hashes above are Dropbox content_hash values, **not SHA-256**, and must not be compared directly with component SHA-256 values in `run-record.json`.
+
+**Current status:** `CANDIDATE_ARCHIVES_LOCATED_CONTENT_UNVERIFIED`. The archive names and timestamps strongly suggest relevance, but archive members, exact Phase 11 payload files, component hashes, and per-page image hashes have not yet been inspected. Do not mark payload retention verified until archive contents are extracted and reconciled against the existing run record. Do not rerun OCR or recreate the original run.
