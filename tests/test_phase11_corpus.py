@@ -29,19 +29,23 @@ def test_phase11_acceptance_requires_current_source_hash_and_clean_result():
     assert all(item.state != CorpusState.ACCEPTED for item in items)
 
 
-def test_spz017_is_registered_as_source_identified_not_executed_or_accepted():
+def test_spz017_is_registered_as_executed_review_required_not_accepted():
     items = load_corpus(CORPUS)
     spz = next(item for item in items if item.item_id == "SPZ-017")
-    assert spz.state == CorpusState.SOURCE_IDENTIFIED
+    assert spz.state == CorpusState.EXECUTED
     assert spz.source_sha256 == "f5afa3f95a1b8c1b9a83a5017cbed66fa7a139735cbc3c2306398fa2a407a221"
     assert spz.source_form.startswith("Scanned PDF")
-    assert spz.workflow_result is None
-    assert spz.state not in {CorpusState.EXECUTED, CorpusState.ACCEPTED}
-    assert len(spz.blockers) >= 3
-    assert len(spz.discrepancies) == 2
+    assert spz.workflow_result == "REVIEW_REQUIRED"
+    assert spz.state != CorpusState.ACCEPTED
+    assert len(spz.blockers) >= 4
+    assert len(spz.discrepancies) >= 4
     assert spz.metadata["downstream_package_revision"] == "1.0.2"
     assert spz.metadata["downstream_package_status"] == "REVIEW_REQUIRED"
-    assert spz.metadata["phase11_execution"] == "NOT_EXECUTED_SOURCE_BINARY_REQUIRED"
+    assert spz.metadata["phase11_execution"] == "EXECUTED_REVIEW_REQUIRED"
     assert spz.metadata["phase11_runner_status"] == "IMPLEMENTED_AND_CI_VERIFIED"
     assert spz.metadata["phase11_runner_path"] == "src/ndi/phase11_runner.py"
-    assert spz.metadata["handoff_status"] == "NOT_CREATED"
+    assert spz.metadata["handoff_status"] == "CREATED_REVIEW_REQUIRED"
+    assert spz.metadata["phase11_ocr_lines"] == "1377"
+    assert spz.metadata["phase11_canonical_nodes"] == "1412"
+    assert spz.metadata["phase11_markitdown"] == "NOT_INSTALLED"
+    assert spz.metadata["handoff_accepted"] == "false"
