@@ -24,7 +24,7 @@ Validate the generic workflow against a diverse real authoritative corpus:
 4. Classify failures by generic subsystem and convert generic defects into regression fixtures.
 Historical benchmark results are evidence only; they do not replace fresh current-head execution.
 
-**Concrete scanned DSTU corpus candidate:** ДСТУ Б В.1.1-36:2016 (SPZ-017), a 34-page scanned PDF with no native text layer. Its controlled transcription package rev.1.0.1 is maintained downstream in `fire-protection-normative-data`; its current acceptance state is `REVIEW_REQUIRED`, not `DIGITAL_ACCEPTED`. NDI Phase 11 must process the primary source PDF from controlled private storage, preserve parser observations and source-region evidence, and record a fail-closed accepted/blocked result. NDI must not duplicate the normative register or publish the source PDF/standard text. The downstream package may be promoted only through an explicit versioned handoff after NDI verification and Normative Data acceptance gates pass.
+**Concrete scanned DSTU corpus candidate:** ДСТУ Б В.1.1-36:2016 (SPZ-017), a 34-page scanned PDF with no native text layer. Its controlled transcription package rev.1.0.2 is maintained downstream in `fire-protection-normative-data`; its current acceptance state is `REVIEW_REQUIRED`, not `DIGITAL_ACCEPTED`. Its current page-level evidence map covers 80 formulas, 8 tables, Figure A.1 and a separate limited-scope amendment excerpt; region-level crop coordinates remain pending. NDI Phase 11 must process the primary source PDF from controlled private storage, preserve parser observations and source-region evidence, and record a fail-closed accepted/blocked result. NDI must not duplicate the normative register or publish the source PDF/standard text. The downstream package may be promoted only through an explicit versioned handoff after NDI verification and Normative Data acceptance gates pass.
 
 ## Phase 12 — downstream integration (after Phase 11)
 Define a stable, versioned handoff contract to Fire Protection Normative Data. NDI must provide accepted source-bound Digital Copy artifacts, revision identity, hashes, semantic/table/formula evidence, verification records, and explicit blocked states. Domain-specific normative register and engineering calculations remain downstream.
@@ -41,6 +41,59 @@ Implement against the closed Product UI Contract; do not weaken the contract:
 
 ## Operational gate
 After every change: commit to GitHub, inspect Actions for the exact current main/head, fix failures before advancing. Never treat a generic contract passing as acceptance of a real normative document.
+
+
+### OCR runner implementation (pre-execution)
+
+A source-bound scanned-PDF runner is now implemented at `src/ndi/phase11_runner.py` and exposed as `ndi-phase11`. It verifies exact SHA-256, byte size and page count; renders page images; records per-page image hashes; performs Tesseract OCR; preserves pypdf/MarkItDown observations; emits canonical structure, OCR observations, discrepancy records, a run manifest and a review-only handoff. It never sets an accepted state.
+
+- Dedicated OCR runner CI: 3 passed — https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48315302868
+- NDI full test suite: 225 passed, 1 skipped — https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48315313625
+
+**Important:** these are synthetic-runner tests and corpus-contract tests, not an actual SPZ-017 document run. The exact 4,827,728-byte PDF must be present in the execution workspace before `ndi-phase11` can run.
+
+
+### Status correction — actual source processing completed
+
+The previous pre-execution note is superseded by the actual Phase 11 run recorded below. The source PDF is now present in the execution workspace, rendered and OCR-processed. The run is `EXECUTED` at corpus level with `REVIEW_REQUIRED` workflow result; it is not accepted. The earlier statement that source bytes were unavailable no longer applies.
+
+
+### Actual SPZ-017 Phase 11 source-bound run — 2026-12-09
+
+The exact user-supplied PDF was attached to the execution workspace and independently re-hashed before processing:
+
+- SHA-256: `f5afa3f95a1b8c1b9a83a5017cbed66fa7a139735cbc3c2306398fa2a407a221`
+- Size: 4,827,728 bytes; 34 pages.
+- Rendered page images: 34 at 300 DPI, each with a page-image SHA-256.
+- OCR: Tesseract 5.5.0, `ukr+eng`, effective OCR input 150 DPI.
+- OCR observations: 1,377 lines; 77,002 characters including line separators.
+- Canonical structure: 1,412 nodes (34 page nodes, 1,377 paragraph nodes, 1 document node).
+- Native text: 0 characters; the source is scanned.
+- MarkItDown: not installed; no independent MarkItDown result is claimed.
+
+**Execution provenance:** the local source-bound processing followed the checked-in Phase 11 runner's processing contract and produced its canonical/evidence/handoff artifact shape. The installed `ndi-phase11` CLI itself was not invoked as a command. This distinction is retained in the run manifest.
+
+Run ID: `phase11-spz017-f5afa3f95a1b-20261209T135645Z`.
+
+Independent structural validation: `PASS_WITH_REVIEW_BLOCKERS`. It confirmed source identity, page count, all 34 page-image hashes, OCR presence on every page, canonical node count, parent links, normalized bounding boxes and fail-closed handoff state.
+
+Visual spot checks:
+- PDF page 32 / printed page 29: formulas A.8–A.12 and Figure A.1 are present. OCR misreads `φ` in A.9; visual source confirms the symbol. This is a material OCR limitation.
+- PDF page 14 / printed page 11: Table 3 and formulas (16)/(17) are present; tabular values require row-by-row verification.
+- PDF page 19 / printed page 16: Table 5 and formulas (31)/(32) are present; OCR substitutions require manual correction.
+
+The run and handoff remain `REVIEW_REQUIRED`, `accepted: false`. No `DIGITAL_ACCEPTED` claim is made. Remaining blockers are graphical/region-level verification, MarkItDown/second-parser comparison, official publication provenance and independent second-person verification.
+
+Machine-readable run records are stored under:
+`benchmarks/runs/SPZ-017/phase11-spz017-f5afa3f95a1b-20261209T135645Z/`.
+
+
+### GitHub CI after execution registration
+
+- Full NDI regression on the updated branch: **225 passed, 1 skipped** — https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48320363305
+- Phase 11 runner tests: **3 passed** — https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48320363243
+- The Phase 11 runner CI uses a synthetic PDF fixture; it validates the runner implementation, not SPZ-017 content. SPZ-017 content execution and visual spot-check evidence are recorded separately in the run record.
+- PR #13 remains draft; no merge or promotion to accepted state was performed.
 
 
 ---

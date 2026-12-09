@@ -94,3 +94,102 @@ The exact document is selected only after authoritative source availability and 
 - Document-specific source anomalies remain document-specific evidence and do not weaken the generic contract.
 - No silent fallback from authoritative source to an uncontrolled copy.
 - No `DIGITAL_ACCEPTED` on incomplete evidence.
+
+
+## Corpus item 004 — SPZ-017 / ДСТУ Б В.1.1-36:2016
+
+### Identity and controlled source
+
+- **Document:** ДСТУ Б В.1.1-36:2016 «Визначення категорій приміщень, будинків та зовнішніх установок за вибухопожежною та пожежною небезпекою»
+- **Source form:** 34-page scanned PDF; no native text layer.
+- **Controlled source location:** private Dropbox storage; exact path, file ID, byte size and source identity are recorded in downstream `SOURCE-MANIFEST.yaml` and `evidence/source-artifacts.json`.
+- **Source SHA-256:** `f5afa3f95a1b8c1b9a83a5017cbed66fa7a139735cbc3c2306398fa2a407a221`.
+- **Source identity:** SHA-256 and 4,827,728-byte size matched against the downstream source manifest.
+- **Official publication provenance:** public registry URL and legal source provenance are not independently confirmed; do not mark `AUTHORITATIVE_SOURCE_VERIFIED`.
+
+### Downstream source-bound package
+
+The controlled transcription package is maintained in `fire-protection-normative-data`, revision `1.0.2`, status `REVIEW_REQUIRED`.
+
+It contains:
+- 80 formula records with normalized symbol definitions, explicitly stated units, applicability conditions and per-symbol page references;
+- 8 table records (Tables 1–7 and A.1);
+- Figure A.1 with the original source graph kept primary and a separate non-normative approximation;
+- a 34-page source index and 90-record record-to-source evidence map;
+- a separate limited-scope IPS 2-2017 correction excerpt record. The full amendment document was not received.
+
+### Phase 11 state
+
+`SOURCE_IDENTIFIED` — source hash and controlled source location are known. This item is **not** marked `AUTHORITATIVE_SOURCE_VERIFIED`, `EXECUTED`, `ACCEPTED` or `DIGITAL_ACCEPTED`.
+
+### Blockers before real execution
+
+1. Official publication provenance/source URL must be independently established.
+2. The exact PDF bytes must be made available inside the NDI execution workspace. The current connected Dropbox text-extraction path returns no text for this scanned PDF; no substitute source is used.
+3. The actual current-head Phase 11 workflow must run against those exact bytes and record parser versions, page observations, canonical structure, graphical evidence and discrepancies.
+4. A source-bound handoff to Normative Data must be created only after the actual run; no handoff is claimed at registration time.
+5. Region-level crop coordinates/page-image hashes remain pending; current evidence map is page-level only.
+
+### Source-specific findings to preserve
+
+- Formula (A.9): `φ` is printed but not separately defined; keep the source finding open.
+- Formulas (A.1)/(A.2): the mixed geometric case is not explicitly covered; do not infer a rule.
+- The 2016 base PDF remains unchanged; IPS 2-2017 is a separate, limited-scope correction layer.
+
+
+### Registration validation
+
+The machine-readable corpus record and its fail-closed state were validated by PR #13 CI run **48313066135**: **223 tests passed**. This validates corpus registration and existing NDI contracts only; it is not a real SPZ-017 Phase 11 document-processing run.
+
+
+### OCR runner implementation (pre-execution)
+
+A source-bound scanned-PDF runner is now implemented at `src/ndi/phase11_runner.py` and exposed as `ndi-phase11`. It verifies exact SHA-256, byte size and page count; renders page images; records per-page image hashes; performs Tesseract OCR; preserves pypdf/MarkItDown observations; emits canonical structure, OCR observations, discrepancy records, a run manifest and a review-only handoff. It never sets an accepted state.
+
+- Dedicated OCR runner CI: 3 passed — https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48315302868
+- NDI full test suite: 225 passed, 1 skipped — https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48315313625
+
+**Important:** these are synthetic-runner tests and corpus-contract tests, not an actual SPZ-017 document run. The exact 4,827,728-byte PDF must be present in the execution workspace before `ndi-phase11` can run.
+
+
+### Status correction — actual source processing completed
+
+The previous pre-execution note is superseded by the actual Phase 11 run recorded below. The source PDF is now present in the execution workspace, rendered and OCR-processed. The run is `EXECUTED` at corpus level with `REVIEW_REQUIRED` workflow result; it is not accepted. The earlier statement that source bytes were unavailable no longer applies.
+
+
+### Actual SPZ-017 Phase 11 source-bound run — 2026-12-09
+
+The exact user-supplied PDF was attached to the execution workspace and independently re-hashed before processing:
+
+- SHA-256: `f5afa3f95a1b8c1b9a83a5017cbed66fa7a139735cbc3c2306398fa2a407a221`
+- Size: 4,827,728 bytes; 34 pages.
+- Rendered page images: 34 at 300 DPI, each with a page-image SHA-256.
+- OCR: Tesseract 5.5.0, `ukr+eng`, effective OCR input 150 DPI.
+- OCR observations: 1,377 lines; 77,002 characters including line separators.
+- Canonical structure: 1,412 nodes (34 page nodes, 1,377 paragraph nodes, 1 document node).
+- Native text: 0 characters; the source is scanned.
+- MarkItDown: not installed; no independent MarkItDown result is claimed.
+
+**Execution provenance:** the local source-bound processing followed the checked-in Phase 11 runner's processing contract and produced its canonical/evidence/handoff artifact shape. The installed `ndi-phase11` CLI itself was not invoked as a command. This distinction is retained in the run manifest.
+
+Run ID: `phase11-spz017-f5afa3f95a1b-20261209T135645Z`.
+
+Independent structural validation: `PASS_WITH_REVIEW_BLOCKERS`. It confirmed source identity, page count, all 34 page-image hashes, OCR presence on every page, canonical node count, parent links, normalized bounding boxes and fail-closed handoff state.
+
+Visual spot checks:
+- PDF page 32 / printed page 29: formulas A.8–A.12 and Figure A.1 are present. OCR misreads `φ` in A.9; visual source confirms the symbol. This is a material OCR limitation.
+- PDF page 14 / printed page 11: Table 3 and formulas (16)/(17) are present; tabular values require row-by-row verification.
+- PDF page 19 / printed page 16: Table 5 and formulas (31)/(32) are present; OCR substitutions require manual correction.
+
+The run and handoff remain `REVIEW_REQUIRED`, `accepted: false`. No `DIGITAL_ACCEPTED` claim is made. Remaining blockers are graphical/region-level verification, MarkItDown/second-parser comparison, official publication provenance and independent second-person verification.
+
+Machine-readable run records are stored under:
+`benchmarks/runs/SPZ-017/phase11-spz017-f5afa3f95a1b-20261209T135645Z/`.
+
+
+### GitHub CI after execution registration
+
+- Full NDI regression on the updated branch: **225 passed, 1 skipped** — https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48320363305
+- Phase 11 runner tests: **3 passed** — https://github.com/bigunandrey/normative-document-intelligence/actions/runs/48320363243
+- The Phase 11 runner CI uses a synthetic PDF fixture; it validates the runner implementation, not SPZ-017 content. SPZ-017 content execution and visual spot-check evidence are recorded separately in the run record.
+- PR #13 remains draft; no merge or promotion to accepted state was performed.
