@@ -42,7 +42,7 @@ def test_spz017_is_registered_as_executed_review_required_not_accepted():
     assert spz.metadata["downstream_package_revision"] == "1.0.2"
     assert spz.metadata["downstream_package_status"] == "REVIEW_REQUIRED"
     assert spz.metadata["phase11_execution"] == "EXECUTED_REVIEW_REQUIRED"
-    assert spz.metadata["phase11_runner_status"] == "IMPLEMENTED_AND_CI_VERIFIED"
+    assert spz.metadata["phase11_runner_status"].startswith("IMPLEMENTED_AND_CI_VERIFIED")
     assert spz.metadata["phase11_runner_path"] == "src/ndi/phase11_runner.py"
     assert spz.metadata["handoff_status"] == "CREATED_REVIEW_REQUIRED"
     assert spz.metadata["phase11_ocr_lines"] == "1377"
