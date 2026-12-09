@@ -27,3 +27,19 @@ def test_phase11_corpus_does_not_promote_historical_evidence_to_current_acceptan
 def test_phase11_acceptance_requires_current_source_hash_and_clean_result():
     items = load_corpus(CORPUS)
     assert all(item.state != CorpusState.ACCEPTED for item in items)
+
+
+def test_spz017_is_registered_as_source_identified_not_executed_or_accepted():
+    items = load_corpus(CORPUS)
+    spz = next(item for item in items if item.item_id == "SPZ-017")
+    assert spz.state == CorpusState.SOURCE_IDENTIFIED
+    assert spz.source_sha256 == "f5afa3f95a1b8c1b9a83a5017cbed66fa7a139735cbc3c2306398fa2a407a221"
+    assert spz.source_form.startswith("Scanned PDF")
+    assert spz.workflow_result is None
+    assert spz.state not in {CorpusState.EXECUTED, CorpusState.ACCEPTED}
+    assert len(spz.blockers) >= 3
+    assert len(spz.discrepancies) == 2
+    assert spz.metadata["downstream_package_revision"] == "1.0.2"
+    assert spz.metadata["downstream_package_status"] == "REVIEW_REQUIRED"
+    assert spz.metadata["phase11_execution"] == "NOT_EXECUTED"
+    assert spz.metadata["handoff_status"] == "NOT_CREATED"
