@@ -64,8 +64,11 @@
         "downstream_record_evidence_map": "standards/DSTU_B_V.1.1-36_2016/evidence/record-evidence-map.json",
         "downstream_source_manifest": "standards/DSTU_B_V.1.1-36_2016/SOURCE-MANIFEST.yaml",
         "amendment_handling": "IPS 2-2017 correction excerpt recorded as separate source layer; full amendment document not received",
-        "phase11_execution": "NOT_EXECUTED",
-        "handoff_status": "NOT_CREATED"
+        "phase11_execution": "NOT_EXECUTED_SOURCE_BINARY_REQUIRED",
+        "handoff_status": "NOT_CREATED",
+        "phase11_runner_status": "IMPLEMENTED_AND_CI_VERIFIED",
+        "phase11_runner_path": "src/ndi/phase11_runner.py",
+        "phase11_execution_preflight": "benchmarks/SPZ-017-PHASE11-EXECUTION.md"
       }
     }
   ]
