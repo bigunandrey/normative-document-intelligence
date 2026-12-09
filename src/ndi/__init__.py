@@ -1,6 +1,7 @@
 """Generic normative document intelligence primitives."""
 
 from .canonical import BoundingBox, CanonicalDocument, CanonicalNode, NodeType, ParserObservation, SourceAnchor, stable_document_id, stable_node_id
+from .verified_text_overlay import VerifiedTextOverlayItem, VerifiedTextOverlayView, build_verified_text_overlay_view
 from .matching import compare_documents, match_nodes, normalize_text
 from .observations import RawObservation, add_observation, observation_discrepancies, parser_coverage
 from .observation_artifacts import observation_artifact_json, observation_artifact_sha256, observation_manifest
@@ -34,6 +35,7 @@ from .source_registry import Compatibility, DocumentIdentity, SourceCandidate, S
 
 __all__ = [
     "BoundingBox", "CanonicalDocument", "CanonicalNode", "NodeType", "ParserObservation", "SourceAnchor", "stable_document_id", "stable_node_id",
+    "VerifiedTextOverlayItem", "VerifiedTextOverlayView", "build_verified_text_overlay_view",
     "compare_documents", "match_nodes", "normalize_text", "RawObservation", "add_observation", "observation_discrepancies", "parser_coverage",
     "observation_manifest", "observation_artifact_json", "observation_artifact_sha256",
     "from_docling_records", "from_markitdown", "from_opendataloader_records", "from_pypdf_pages", "from_records", "new_document",
