@@ -46,3 +46,12 @@ Two candidate archives were subsequently located in the controlled Dropbox sourc
 Dropbox metadata confirms both are downloadable ZIP files. The Dropbox content hashes above are Dropbox content_hash values, **not SHA-256**, and must not be compared directly with component SHA-256 values in `run-record.json`.
 
 **Current status:** `CANDIDATE_ARCHIVES_LOCATED_CONTENT_UNVERIFIED`. The archive names and timestamps strongly suggest relevance, but archive members, exact Phase 11 payload files, component hashes, and per-page image hashes have not yet been inspected. Do not mark payload retention verified until archive contents are extracted and reconciled against the existing run record. Do not rerun OCR or recreate the original run.
+
+
+## Owner decision — canonical-copy policy
+
+The project owner has clarified that SPZ-017 must have one working digital copy only, maintained in `bigunandrey/fire-protection-normative-data@main`. Separate Dropbox ZIP packages are not admitted as working copies, normative sources or required Phase 11 handoff artifacts. Their archive contents are not required to maintain or complete the canonical digital copy, and no OCR rerun or archive reconstruction is authorized by this decision.
+
+The two Dropbox ZIPs listed in the supplemental search are therefore retained here only as historical audit observations (they were found in Dropbox; their contents were not inspected). They do not establish payload retention and are not acceptance blockers for the canonical SPZ-017 package. Their cleanup in Dropbox is a separate file-management action and remains pending owner confirmation of the exact deletion targets.
+
+**Revised disposition:** `NONCANONICAL_CANDIDATES_NOT_ADMITTED`. The historical run payload bytes remain unverified/not retained; the canonical normative package is maintained independently from that run payload.
