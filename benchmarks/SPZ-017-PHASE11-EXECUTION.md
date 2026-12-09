@@ -1,3 +1,5 @@
+> **Historical preflight snapshot — actual execution supersedes the blocker statements below.** The source-bound SPZ-017 Phase 11 run was completed on 2026-12-09 and is recorded at `benchmarks/runs/SPZ-017/phase11-spz017-f5afa3f95a1b-20261209T135645Z/`. The current result is `EXECUTED` / `REVIEW_REQUIRED`, `accepted=false`; 34/34 pages, 1,412 canonical nodes, 1,377 OCR lines. The installed CLI was not invoked as a command; execution followed the checked-in runner processing contract. See `docs/PROJECT-STATUS-AND-NEXT-STEPS.md` and the run record for authoritative current evidence. The preflight details below are retained as historical context only.
+
 # SPZ-017 — Phase 11 execution preflight
 
 ## Registered source
