@@ -1,0 +1,84 @@
+{
+  "run_id": "phase11-spz017-f5afa3f95a1b-20261209T135645Z",
+  "document_id": "doc-f5afa3f95a1b8c1b",
+  "source": {
+    "sha256": "f5afa3f95a1b8c1b9a83a5017cbed66fa7a139735cbc3c2306398fa2a407a221",
+    "size_bytes": 4827728,
+    "page_count": 34,
+    "identity_verified": true
+  },
+  "execution": {
+    "date_utc": "2026-12-09",
+    "status": "REVIEW_REQUIRED",
+    "render_dpi": 300,
+    "ocr_effective_dpi": 150,
+    "ocr_language": "ukr+eng",
+    "engine": "Local source-bound processing following checked-in Phase 11 runner contract; CLI package not invoked as installed command.",
+    "tesseract": "5.5.0",
+    "pymupdf": "1.26.7",
+    "pypdf": "5.9.0",
+    "markitdown": "NOT_INSTALLED"
+  },
+  "counts": {
+    "page_images": 34,
+    "ocr_lines": 1377,
+    "ocr_characters_including_line_separators": 77002,
+    "native_text_characters": 0,
+    "canonical_nodes": 1412
+  },
+  "validation": {
+    "status": "PASS_WITH_REVIEW_BLOCKERS",
+    "checks_passed": [
+      "source SHA-256",
+      "source size",
+      "34-page count",
+      "34 page-image hashes",
+      "OCR present on all pages",
+      "canonical node count",
+      "paragraph parent links",
+      "normalized bounding boxes",
+      "fail-closed handoff"
+    ],
+    "mean_line_confidence": 86.88,
+    "median_line_confidence": 94.1,
+    "lines_below_60_confidence": 113,
+    "lines_below_40_confidence": 30
+  },
+  "visual_spot_checks": [
+    {
+      "pdf_page": 32,
+      "printed_page": 29,
+      "scope": "Formulas A.8–A.12 and Figure A.1",
+      "finding": "OCR misread φ in A.9; visual source confirms φ. OCR symbol and graph extraction are not accepted."
+    },
+    {
+      "pdf_page": 14,
+      "printed_page": 11,
+      "scope": "Table 3 and formulas (16)/(17)",
+      "finding": "Table and formulas are visible; tabular values require row-by-row manual verification."
+    },
+    {
+      "pdf_page": 19,
+      "printed_page": 16,
+      "scope": "Table 5 and formulas (31)/(32)",
+      "finding": "OCR substitutions in table cells require manual correction."
+    }
+  ],
+  "blockers": [
+    "Formula/table/symbol/figure visual verification remains pending.",
+    "MarkItDown not installed; independent parser comparison pending.",
+    "Official publication provenance/public registry URL unconfirmed.",
+    "Independent second-person verification pending."
+  ],
+  "accepted": false,
+  "handoff_status": "REVIEW_REQUIRED",
+  "artifact_sha256": {
+    "canonical_document": "3afae1c32066c17cbc22d828b94390bb9efba481632f15ac15c1659e9f7f1208",
+    "page_ocr": "0c603a67e01904a162973f9e3d744b81941e991594c677c3e58c53b269aaf3d2",
+    "parser_summary": "2b15027e293f1c80a0c066c73d7b1bb32d957e6b8a690c1fcd68e931a48792c8",
+    "discrepancies": "da9c2f30cea77be472c7b73cf50b3647d8d25a4c5217ae0d6bdb353ab71190cc",
+    "source_page_index": "073b6a74ef7fc6bc926820e3aa6177356033f5fec9031ada35f7ef708dfd6a78",
+    "graphical_verification": "dba7e5037502636f0d58285dabb787498574f370f0c002c6255edc5ed327db30",
+    "independent_validation": "f7aa4a911dd69e9e5737eb1baaf111dc7b3516d35dd7aa7ddcd02ac3008e2a66"
+  }
+}
